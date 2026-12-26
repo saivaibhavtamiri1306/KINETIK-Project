@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#050706" />
+<title>KINETIK — Every Rep Moves You Forward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050706;
+    --glow: #101A10;
+    --card-a: #0E1410;
+    --card-b: #151F16;
+    --accent: #B7FF00;
+    --accent-text: #101800;
+    --text-main: #F4F7F2;
+    --text-sec: #A4AEA5;
+    --border: rgba(255, 255, 255, 0.09);
+    --danger: #FF5D5D;
+    --warn: #FFB84D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    background: #020302;
+    color: var(--text-main);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 12px 0;
+  }
+  .phone-shell {
+    width: 100%;
+    max-width: 396px;
+    height: min(856px, 96vh);
+    background: radial-gradient(ellipse 115% 42% at 50% 0%, var(--glow) 0%, var(--bg) 56%);
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(183, 255, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 460px) {
+    body { padding: 0; background: var(--bg); }
+    .phone-shell {
+      max-width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+  }
+  .app-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 104px;
+    scroll-behavior: smooth;
+  }
+  .app-scroll::-webkit-scrollbar { width: 0; }
+  .tab-panel { display: none; animation: fadeIn 0.22s ease-out; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Header & Pills */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--text-main);
+  }
+  .brand span { color: var(--accent); }
+  .pill-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pill {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    font-family: inherit;
+  }
+  .pill:active { transform: scale(0.96); }
+  .pill.lime {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .pill.active {
+    background: rgba(183, 255, 0, 0.14);
+    border-color: rgba(183, 255, 0, 0.55);
+    color: var(--accent);
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulseLive 1.4s infinite ease-in-out;
+  }
+  @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(155deg, var(--card-a), var(--card-b));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .card.glow-border { border-color: rgba(183, 255, 0, 0.28); }
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+  h3 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px; margin-bottom: 4px; }
+  .sub { font-size: 12px; color: var(--text-sec); line-height: 1.45; }
+  .big-num { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: var(--text-main); }
+  .big-num span { color: var(--accent); }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, filter 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.98); filter: brightness(0.93); }
+  .btn-secondary {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .btn-secondary:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.07); }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-row > button { flex: 1; margin-top: 0; }
+
+  /* Inputs & Sliders */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+    margin: 10px 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--accent-text);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(183, 255, 0, 0.5);
+  }
+  .field, select.field, textarea.field {
+    width: 100%;
+    background: rgba(5, 7, 6, 0.78);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+  }
+  .field:focus { border-color: rgba(183, 255, 0, 0.55); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+  /* Segment Switcher */
+  .seg {
+    display: flex;
+    background: rgba(5, 7, 6, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 3px;
+    margin-bottom: 12px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-sec);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg button.active {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  /* Progress Bars & Lists */
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin: 7px 0;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #87D600, var(--accent));
+    border-radius: 999px;
+    transition: width 0.28s ease;
+  }
+  .list-item {
+    padding: 10px 11px;
+    border-radius: 13px;
+    background: rgba(5, 7, 6, 0.62);
+    border: 1px solid var(--border);
+    margin-bottom: 7px;
+  }
+  .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  /* Canvas Wrappers */
+  .canvas-box {
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 18%, #162416 0%, #050706 78%);
+    border: 1px solid var(--border);
+    position: relative;
+    margin-bottom: 10px;
+    touch-action: none;
+  }
+  .canvas-box canvas { width: 100%; display: block; cursor: grab; }
+  .canvas-box canvas:active { cursor: grabbing; }
+  .hud-badge {
+    position: absolute;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(5, 7, 6, 0.82);
+    border: 1px solid rgba(183, 255, 0, 0.45);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    pointer-events: none;
+  }
+
+  /* LOOP 16-Step Grid */
+  .seq-row { display: grid; grid-template-columns: 54px repeat(8, 1fr); gap: 4px; align-items: center; margin-bottom: 5px; }
+  .seq-lbl { font-size: 10px; font-weight: 800; color: var(--text-sec); }
+  .seq-cell {
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+  }
+  .seq-cell.on { background: var(--accent); border-color: var(--accent); }
+  .seq-cell.now { box-shadow: 0 0 0 2px #F4F7F2; }
+
+  /* Heatmap */
+  .hm-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+  .hm-cell { aspect-ratio: 1; border-radius: 4px; background: rgba(255, 255, 255, 0.06); }
+  .hm-cell.l1 { background: rgba(183, 255, 0, 0.25); }
+  .hm-cell.l2 { background: rgba(183, 255, 0, 0.55); }
+  .hm-cell.l3 { background: #B7FF00; }
+
+  /* RM Grid & Deeds */
+  .rm-box {
+    background: rgba(5, 7, 6, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 4px;
+    text-align: center;
+  }
+  .deed-badge {
+    padding: 6px 9px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(183, 255, 0, 0.11);
+    border: 1px solid rgba(183, 255, 0, 0.35);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .deed-badge.locked {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border);
+    color: var(--text-sec);
+  }
+
+  /* Chat & Watch Dial */
+  .chat-box { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
+  .chat-msg { max-width: 88%; padding: 9px 11px; border-radius: 13px; font-size: 12px; line-height: 1.45; }
+  .chat-msg.bot { align-self: flex-start; background: rgba(183, 255, 0, 0.09); border: 1px solid rgba(183, 255, 0, 0.3); }
+  .chat-msg.user { align-self: flex-end; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); }
+  .watch-dial {
+    width: 222px;
+    height: 222px;
+    margin: 6px auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #162618 0%, #050706 76%);
+    border: 4px solid var(--accent);
+    box-shadow: 0 0 0 8px rgba(183, 255, 0, 0.08), inset 0 0 26px rgba(183, 255, 0, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+  }
+
+  /* Floating Glass Bottom Nav */
+  .bottom-nav {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    background: rgba(14, 20, 16, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    z-index: 40;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sec);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.16s;
+  }
+  .nav-btn .ico { font-size: 16px; line-height: 1; }
+  .nav-btn.active {
+    background: rgba(183, 255, 0, 0.14);
+    color: var(--accent);
+  }
+
+  /* 3D Perspective Modals */
+  .modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 4, 3, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+    perspective: 900px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #101912, #172318);
+    border: 1px solid rgba(183, 255, 0, 0.32);
+    border-radius: 22px;
+    padding: 18px;
+    animation: modal3D 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  }
+  .modal-card::-webkit-scrollbar { width: 0; }
+  @keyframes modal3D {
+    from { opacity: 0; transform: translateY(22px) rotateX(14deg) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    z-index: 90;
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+    white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(183, 255, 0, 0.35);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="phone-shell" id="appShell">
+  <div class="toast" id="toast">Ready to move</div>
+
+  <div class="app-scroll" id="appScroll">
+    <!-- ==================== TAB 1: FLOW ==================== -->
+    <section class="tab-panel active" id="tab-flow">
+      <div class="top-bar">
+        <div class="brand">KINETIK<span>.</span></div>
+        <div class="pill-row">
+          <button class="pill" onclick="openModal('modal-ai')">AI Coach</button>
+          <button class="pill" onclick="openModal('modal-watch')">Watch</button>
+          <button class="pill lime" onclick="nfcTapIn()">NFC</button>
+        </div>
+      </div>
+
+      <div class="pill-row" style="margin-bottom:10px;">
+        <button class="pill active" id="btn-live" onclick="toggleLivePresence()"><span class="live-dot"></span> <span id="live-txt">Training Now</span></button>
+        <button class="pill" id="btn-rpg" onclick="toggleRpgMode()">Plain Mode</button>
+        <button class="pill" onclick="toastMsg('1% daily consistency compounds to 1.15x in 14 days')">+1% Day <span id="day-num">14</span></button>
+        <button class="pill" onclick="openModal('modal-circuit')">Circuit TV</button>
+      </div>
+
+      <div class="pill-row" style="margin-bottom:12px;" id="place-pills">
+        <button class="pill active" data-place="Hostel" onclick="setPlace('Hostel')">Hostel</button>
+        <button class="pill" data-place="Home" onclick="setPlace('Home')">Home</button>
+        <button class="pill" data-place="Gym" onclick="setPlace('Gym')">Gym</button>
+        <button class="pill" data-place="Park" onclick="setPlace('Park')">Park</button>
+      </div>
+
+      <!-- Hero Energy Morph Card -->
+      <div class="card glow-border">
+        <div class="flex-between">
+          <div class="eyebrow" id="hero-eyebrow">ENERGY MORPH · EVERY REP MOVES YOU FORWARD</div>
+          <span class="pill active" id="energy-tag">65% Steady</span>
+        </div>
+        <h2 id="hero-title">6-Min Guided Push-Up &amp; Squat Flow</h2>
+        <p class="sub" id="hero-sub">Zero pressure, just progress. Slide your real energy battery to adapt today's step.</p>
+        <input type="range" id="energy-slider" min="15" max="100" value="65" oninput="updateEnergy(this.value)" />
+        <div class="flex-between" style="font-size:11px;color:var(--text-sec);margin-bottom:12px;">
+          <span>15% Barely Survived</span>
+          <strong style="color:var(--accent);">Altitude: <span id="hero-alt">142</span>m</strong>
+          <span>100% Ready</span>
+        </div>
+        <button class="btn-primary" onclick="startFlowSession()">Start Today's Flow</button>
+        <button class="btn-secondary" onclick="openHaggler()">Not today</button>
+      </div>
+
+      <!-- Flow Sub-Switcher -->
+      <div class="seg">
+        <button class="active" id="fseg-anti" onclick="setFlowSub('anti')">Anti-Gym Rituals</button>
+        <button id="fseg-log" onclick="setFlowSub('log')">Set Log &amp; Rite</button>
+      </div>
+
+      <!-- Sub A: Anti-Gym -->
+      <div id="flow-sub-anti">
+        <!-- Crowd Checker -->
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="eyebrow">LIVE SPACE CROWD CHECKER</div>
+              <h3>Nervous about crowds? Pick a quiet spot</h3>
+            </div>
+            <button class="pill" onclick="refreshCrowd()">Refresh</button>
+          </div>
+          <div id="crowd-list" style="margin-top:9px;"></div>
+        </div>
+
+        <!-- Scroll Tax -->
+        <div class="card">
+          <div class="flex-between">
+            <div class="eyebrow">SCROLL TAX · ANTI-DOOMSCROLL</div>
+            <span class="pill" id="scroll-debt-pill">60m thumb scroll</span>
+          </div>
+          <h3>Match your thumb scroll with 60s of body movement</h3>
+          <input type="range" id="scroll-slider" min="10" max="150" value="60" oninput="updateScrollTax(this.value)" />
+          <div class="flex-between">
+            <span class="sub" id="scroll-task">Counter-move: 30s Wall Sit + 8 Incline Push-Ups</span>
+            <button class="pill lime" onclick="payScrollTax()">Pay Tax</button>
+          </div>
+        </div>
+
+        <!-- CHAPTER Sector 09 -->
+        <div class="card">
+          <div class="eyebrow">CHAPTER · CO-OP SCI-FI STORY</div>
+          <h3 id="chap-title">Ep 1: Escape Sector 09</h3>
+          <p class="sub" id="chap-desc">The squad airlock is sealing. Spend reps to pick your branch together.</p>
+          <div class="bar-track"><div class="bar-fill" id="chap-bar" style="width:72%;"></div></div>
+          <div class="flex-between" style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">
+            <span>Squad Progress: <strong style="color:var(--text-main);" id="chap-pts">29 / 40</strong> reps</span>
+            <span>No guilt on rest days</span>
+          </div>
+          <div class="btn-row">
+            <button class="pill active" style="justify-content:center;padding:9px;" onclick="voteChapter('A')">A: Sprint Bridge (+5 Squats)</button>
+            <button class="pill" style="justify-content:center;padding:9px;" onclick="voteChapter('B')">B: Air Vent (+30s Stretch)</button>
+          </div>
+        </div>
+
+        <!-- Loading Screen Triggers -->
+        <div class="card">
+          <div class="eyebrow">LOADING SCREEN · MICRO-TRIGGERS</div>
+          <h3>Turn boring 60-second waits into squad wins</h3>
+          <div class="pill-row" style="margin-top:8px;">
+            <button class="pill" onclick="triggerMicro('Maggi Boil: 12 Counter Push-Ups', 6)">Maggi Boil (2m)</button>
+            <button class="pill" onclick="triggerMicro('Auto/Uber Wait: 20 Calf Raises', 5)">Uber Wait (60s)</button>
+            <button class="pill" onclick="triggerMicro('Lobby Queue: 30s Wall Sit', 5)">Game Queue (45s)</button>
+            <button class="pill" onclick="triggerMicro('Lecture Break: Spine Mobility', 4)">Class Break (60s)</button>
+          </div>
+        </div>
+
+        <!-- 7-Day Flexible Rotation -->
+        <div class="card">
+          <div class="eyebrow">7-DAY FLEXIBLE ROTATION</div>
+          <p class="sub">Rest days hold your momentum safely — tap any day to cycle Focus / Active Rest.</p>
+          <div class="grid-4" id="rotation-grid" style="margin-top:9px;"></div>
+        </div>
+      </div>
+
+      <!-- Sub B: Fast Set Logger & Rite -->
+      <div id="flow-sub-log" style="display:none;">
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <div>
+              <div class="eyebrow">FAST SET LOGGER</div>
+              <h3>Body-Scaled Fair Effort Scoring</h3>
+            </div>
+            <div class="pill-row">
+              <button class="pill" onclick="openModal('modal-guide')">Guide</button>
+              <button class="pill" id="unit-pill" onclick="toggleUnit()">kg</button>
+            </div>
+          </div>
+          <select class="field" id="log-ex" onchange="loadExNote()" style="margin-bottom:7px;"></select>
+          <input class="field" id="log-note" placeholder="Pin grip or setup cue (auto-saved per exercise)" oninput="saveExNote()" style="margin-bottom:7px;" />
+          <div class="grid-3" style="margin-bottom:7px;">
+            <select class="field" id="log-type">
+              <option>Working</option>
+              <option>Warm-up</option>
+              <option>Top Set</option>
+              <option>Drop Set</option>
+              <option>Light / Deload</option>
+            </select>
+            <input class="field" id="log-wt" type="number" value="0" min="0" placeholder="Weight" />
+            <input class="field" id="log-reps" type="number" value="10" min="1" placeholder="Reps" />
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <select class="field" id="log-rir">
+              <option value="2">RIR 2 · Comfortable</option>
+              <option value="3">RIR 3 · Easy Starter</option>
+              <option value="1">RIR 1 · Solid Effort</option>
+              <option value="0">RIR 0 · All Out</option>
+            </select>
+            <button class="pill" id="uni-btn" style="justify-content:center;" onclick="toggleUnilateral()">Bilateral (Both)</button>
+          </div>
+          <button class="btn-primary" onclick="logSetNow()">Log Set &amp; Start Rest Timer</button>
+          <div class="list-item flex-between" style="margin-top:9px;margin-bottom:0;">
+            <div>
+              <div style="font-size:11px;color:var(--text-sec);">AUTO REST TIMER</div>
+              <div style="font-size:22px;font-weight:800;color:var(--accent);" id="rest-readout">00:45</div>
+            </div>
+            <div class="pill-row">
+              <button class="pill" onclick="startRest(45)">45s</button>
+              <button class="pill" onclick="startRest(60)">60s</button>
+              <button class="pill" onclick="stopRest()">Stop</button>
+            </div>
+          </div>
+          <div id="recent-sets" style="margin-top:9px;"></div>
+        </div>
+
+        <!-- Rite Multi-Mode Timer -->
+        <div class="card">
+          <div class="eyebrow">RITE · MULTI-MODE TIMER</div>
+          <div class="pill-row" style="margin:6px 0 8px;">
+            <button class="pill active" id="rm-hiit" onclick="setRiteMode('HIIT')">HIIT 20/10</button>
+            <button class="pill" id="rm-emom" onclick="setRiteMode('EMOM')">EMOM 60s</button>
+            <button class="pill" id="rm-free" onclick="setRiteMode('FREE')">Stopwatch</button>
+          </div>
+          <div class="flex-between">
+            <div>
+              <div class="big-num" id="rite-clock">00:20</div>
+              <div class="sub" id="rite-phase">Ready · Round 1</div>
+            </div>
+            <div class="pill-row">
+              <button class="pill lime" onclick="toggleRite()">Start / Pause</button>
+              <button class="pill" onclick="resetRite()">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Routine Share Code -->
+        <div class="card">
+          <div class="eyebrow">SHAREABLE ROUTINE CODE</div>
+          <p class="sub">Share a beginner routine with a friend in one tap — zero server needed.</p>
+          <div class="btn-row">
+            <button class="pill active" style="justify-content:center;padding:9px;" onclick="copyRoutineCode()">Generate Share Code</button>
+            <button class="pill" style="justify-content:center;padding:9px;" onclick="importRoutineCode()">Import Friend Code</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FORM 3D ==================== -->
+    <section class="tab-panel" id="tab-form">
+      <div class="top-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:1px;">BIOMECHANICS COACH</div>
+          <h2 style="margin:0;">3D Human Form Lab</h2>
+        </div>
+        <button class="pill lime" onclick="openModal('modal-custom-ex')">+ Custom</button>
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <div class="canvas-box">
+          <canvas id="humanCanvas" width="356" height="305"></canvas>
+          <div class="hud-badge" style="top:9px;left:9px;" id="hud-angle">Elbow 45° · Spine 176°</div>
+          <div class="hud-badge" style="top:9px;right:9px;border-color:rgba(255,255,255,0.2);color:#F4F7F2;" id="hud-cam">3/4 Hero · Drag 360°</div>
+          <div class="hud-badge" style="bottom:9px;left:9px;" id="hud-status">EXACT FORM · PALMS LOCKED</div>
+        </div>
+
+        <!-- Form Toggle & Visual Overlays -->
+        <div class="pill-row" style="margin-bottom:7px;">
+          <button class="pill lime" id="btn-exact" onclick="setMistakeMode(false)">Exact Form</button>
+          <button class="pill" id="btn-mistake" onclick="setMistakeMode(true)">Common Mistake</button>
+          <button class="pill" id="btn-muscle" onclick="toggleMuscleMap()">Muscle Map</button>
+          <button class="pill" id="btn-ghost" onclick="toggleGhost()">Diya Ghost</button>
+        </div>
+
+        <!-- Camera Presets -->
+        <div class="pill-row" style="margin-bottom:7px;">
+          <button class="pill active" onclick="setCamPreset('hero', this)">3/4</button>
+          <button class="pill" onclick="setCamPreset('front', this)">Front</button>
+          <button class="pill" onclick="setCamPreset('side', this)">Side 90°</button>
+          <button class="pill" onclick="setCamPreset('top', this)">Top</button>
+          <button class="pill" onclick="setCamPreset('hands', this)">Hands Close-Up</button>
+        </div>
+
+        <!-- Playback & Rep Scrubber -->
+        <div class="flex-between" style="font-size:11px;color:var(--text-sec);">
+          <span>Rep Phase: <strong style="color:var(--accent);" id="phase-pct">50%</strong></span>
+          <div class="pill-row">
+            <button class="pill" id="btn-play-ik" onclick="toggleIkPlay()">Pause</button>
+            <button class="pill" id="btn-slow" onclick="toggleSlowMo()">0.5x</button>
+            <button class="pill" onclick="speakCue()">Voice</button>
+            <button class="pill" onclick="cycleSkin()">Tone</button>
+          </div>
+        </div>
+        <input type="range" id="phase-slider" min="0" max="100" value="50" oninput="scrubPhase(this.value)" />
+
+        <!-- Audio Volume Guard -->
+        <div class="flex-between" style="font-size:11px;color:var(--text-sec);margin-bottom:9px;">
+          <span>Beat Volume Guard: <strong style="color:var(--text-main);" id="vol-pct">65%</strong></span>
+          <button class="pill" id="vol-lock-btn" onclick="toggleVolLock()">Unlocked</button>
+        </div>
+        <input type="range" id="vol-slider" min="0" max="100" value="65" oninput="setVolume(this.value)" style="margin-top:0;" />
+
+        <button class="btn-primary" onclick="doFormRep()">+1 Clean Rep (Spacebar) · Layers Live Beat</button>
+      </div>
+
+      <!-- Precision Blueprint Card -->
+      <div class="card">
+        <div class="flex-between">
+          <div class="eyebrow">HAND, FOOT &amp; ANGLE BLUEPRINT</div>
+          <span class="pill active" id="bp-muscle">Chest &amp; Core</span>
+        </div>
+        <h3 id="bp-name">Incline / Standard Push-Up</h3>
+        <div class="list-item" style="margin-top:7px;">
+          <div style="font-size:11.5px;margin-bottom:4px;"><strong style="color:var(--accent);">Hands:</strong> <span id="bp-hands">Slightly wider than shoulders, fingers splayed 15° outward</span></div>
+          <div style="font-size:11.5px;margin-bottom:4px;"><strong style="color:var(--accent);">Feet / Stance:</strong> <span id="bp-feet">Hip-width apart, heels pressing back, glutes braced</span></div>
+          <div style="font-size:11.5px;"><strong style="color:var(--accent);">Target Angle:</strong> <span id="bp-angle">Elbows tucked 45° to torso (avoid 85° flare)</span></div>
+        </div>
+        <div class="sub" id="bp-note-show">Pinned Note: Keep ribs tucked and breathe out as you push up.</div>
+      </div>
+
+      <!-- Variation Ladder -->
+      <div class="card">
+        <div class="eyebrow">VARIATION LADDER · BEGINNER TO PRO</div>
+        <p class="sub">Every variation tracks its own PR so beginners progress safely step-by-step.</p>
+        <div class="pill-row" id="ladder-pills" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- Offline 36+ Exercise Vault -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <div>
+            <div class="eyebrow">OFFLINE EXERCISE VAULT</div>
+            <h3 id="vault-count">36 Beginner-Safe Movements</h3>
+          </div>
+          <button class="pill" onclick="swapSimilarEx()">1-Tap Swap</button>
+        </div>
+        <input class="field" id="ex-search" placeholder="Search movement, muscle, or equipment..." oninput="renderExerciseVault()" style="margin-bottom:8px;" />
+        <div class="pill-row" id="muscle-filters" style="margin-bottom:8px;"></div>
+        <div id="ex-vault-list" style="max-height:240px;overflow-y:auto;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PLAY ==================== -->
+    <section class="tab-panel" id="tab-play">
+      <div class="top-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:1px;">KINETIC ARCADE &amp; TOOLS</div>
+          <h2 style="margin:0;">Play With Your Reps</h2>
+        </div>
+        <span class="pill active" id="tile-pill">14 Tiles</span>
+      </div>
+
+      <div class="seg">
+        <button class="active" id="pseg-domino" onclick="setPlaySub('domino')">DOMINO 3D</button>
+        <button id="pseg-loop" onclick="setPlaySub('loop')">LOOP Beatbox</button>
+        <button id="pseg-tools" onclick="setPlaySub('tools')">Pro Tools</button>
+      </div>
+
+      <!-- Sub 1: DOMINO 3D -->
+      <div id="play-sub-domino">
+        <div class="card">
+          <div class="eyebrow">3D RUBE GOLDBERG SQUAD TRACK</div>
+          <h3>Every rep drops a permanent kinetic tile</h3>
+          <p class="sub" style="margin-bottom:8px;">Tap Drop Marble to watch the glowing sphere race across your squad's reps with pentatonic synth chimes.</p>
+          <div class="canvas-box">
+            <canvas id="dominoCanvas" width="356" height="240"></canvas>
+            <div class="hud-badge" style="top:9px;left:9px;" id="dom-hud">14 Squad Tiles Ready</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="dropMarble()">Drop Marble</button>
+            <button class="btn-secondary" onclick="addDominoTile()">+ Add Rep Tile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 2: LOOP Beatbox -->
+      <div id="play-sub-loop" style="display:none;">
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="eyebrow">SQUAD BODY BEATBOXER</div>
+              <h3>Compose a track with your reps</h3>
+            </div>
+            <span class="pill active"><span id="bpm-val">112</span> BPM</span>
+          </div>
+          <div class="canvas-box" style="margin-top:8px;">
+            <canvas id="loopCanvas" width="356" height="145"></canvas>
+          </div>
+          <input type="range" min="80" max="145" value="112" oninput="setBpm(this.value)" />
+          <div id="seq-grid" style="margin:8px 0;"></div>
+          <div class="btn-row">
+            <button class="btn-primary" id="loop-play-btn" onclick="toggleLoopPlay()">Play Squad Track</button>
+            <button class="btn-secondary" onclick="randomizeLoop()">Remix</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 3: Pro Tools -->
+      <div id="play-sub-tools" style="display:none;">
+        <!-- 3D Plate Loader -->
+        <div class="card">
+          <div class="eyebrow">INTERACTIVE 3D PLATE LOADER</div>
+          <div class="grid-2" style="margin:7px 0;">
+            <select class="field" id="bar-wt" onchange="drawPlateCanvas()">
+              <option value="20">Olympic Bar (20 kg)</option>
+              <option value="15">Women's Bar (15 kg)</option>
+              <option value="10">EZ / Starter Bar (10 kg)</option>
+            </select>
+            <input class="field" id="target-wt" type="number" value="50" min="10" step="2.5" oninput="drawPlateCanvas()" placeholder="Target kg" />
+          </div>
+          <div class="canvas-box">
+            <canvas id="plateCanvas" width="356" height="150"></canvas>
+            <div class="hud-badge" style="bottom:8px;left:8px;" id="plate-readout">Per side: 15 kg</div>
+          </div>
+        </div>
+
+        <!-- Multi-RM Estimator -->
+        <div class="card">
+          <div class="eyebrow">MULTI-RM ESTIMATOR (EPLEY)</div>
+          <div class="grid-2" style="margin:7px 0;">
+            <input class="field" id="rm-w" type="number" value="30" oninput="calcRM()" placeholder="Weight (kg)" />
+            <input class="field" id="rm-r" type="number" value="8" min="1" max="20" oninput="calcRM()" placeholder="Reps" />
+          </div>
+          <div class="grid-4" id="rm-out"></div>
+        </div>
+
+        <!-- 12-Week Heatmap & Deeds -->
+        <div class="card">
+          <div class="eyebrow">12-WEEK CONSISTENCY HEATMAP</div>
+          <p class="sub">Dark cells are guilt-free rest days; lime cells show effort sessions.</p>
+          <div class="hm-grid" id="hm-grid"></div>
+          <div class="eyebrow" style="margin-top:12px;">WEEKLY RECAP &amp; UNLOCKABLE DEEDS</div>
+          <div class="pill-row" id="deeds-row" style="margin-top:6px;"></div>
+        </div>
+
+        <!-- Steady Pace Body Stats -->
+        <div class="card">
+          <div class="eyebrow">STEADY-PACE BODY STATS (100% LOCAL)</div>
+          <canvas id="sparkCanvas" width="330" height="84" style="width:100%;border-radius:10px;background:rgba(5,7,6,0.65);margin:7px 0;"></canvas>
+          <div class="grid-3" style="margin-bottom:7px;">
+            <input class="field" id="st-wt" type="number" step="0.1" value="68.4" placeholder="Weight kg" />
+            <input class="field" id="st-waist" type="number" step="0.5" value="81" placeholder="Waist cm" />
+            <input class="field" id="st-steps" type="number" value="7400" placeholder="Steps" />
+          </div>
+          <button class="pill lime" style="width:100%;justify-content:center;padding:10px;" onclick="saveBodyStat()">Save Today's Check-In</button>
+        </div>
+
+        <!-- Data Vault -->
+        <div class="card">
+          <div class="eyebrow">OFFLINE DATA VAULT · ZERO CLOUD TRACKING</div>
+          <div class="btn-row">
+            <button class="pill active" style="justify-content:center;padding:9px;" onclick="exportCSV()">Export CSV</button>
+            <button class="pill" style="justify-content:center;padding:9px;" onclick="exportJSON()">Backup JSON</button>
+            <button class="pill" style="justify-content:center;padding:9px;" onclick="document.getElementById('json-in').click()">Restore</button>
+            <input type="file" id="json-in" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SQUAD ==================== -->
+    <section class="tab-panel" id="tab-squad">
+      <div class="top-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:1px;">BETTER TOGETHER</div>
+          <h2 style="margin:0;">Squad Rituals</h2>
+        </div>
+        <button class="pill lime" onclick="openReceipt()">Sweat Receipt</button>
+      </div>
+
+      <!-- 3D Vault & Medal Switcher -->
+      <div class="card glow-border">
+        <div class="flex-between" style="margin-bottom:7px;">
+          <div class="eyebrow" style="margin:0;" id="sq-stage-lbl">CRACK THE VAULT · MYSTERY CAPSULE</div>
+          <div class="pill-row">
+            <button class="pill active" id="st-vault" onclick="setSquadStage('vault')">Vault 3D</button>
+            <button class="pill" id="st-medal" onclick="setSquadStage('medal')">Medal 3D</button>
+          </div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="squadCanvas" width="356" height="215"></canvas>
+          <div class="hud-badge" style="top:9px;left:9px;" id="vault-pct-hud">88 / 100 Effort Units</div>
+        </div>
+        <p class="sub" id="vault-msg" style="margin-bottom:8px;">12 more effort units crack the neon glass seal and unlock Diya's weekly audio roast.</p>
+        <button class="btn-primary" onclick="chargeVault(6)">Contribute +6 Effort Units</button>
+      </div>
+
+      <!-- Squad Roster & Hover Mode -->
+      <div class="card">
+        <div class="eyebrow">SQUAD ROSTER · ANTI-STREAK HOVER MODE</div>
+        <p class="sub" style="margin-bottom:9px;">Missing a day never resets a streak — your squad holds you in Hover Mode until you're ready.</p>
+        <div id="squad-list"></div>
+      </div>
+
+      <!-- Sync Slot Booking -->
+      <div class="card">
+        <div class="eyebrow">SQUAD 10-MIN SYNC BOOKING</div>
+        <div class="pill-row" id="slot-pills" style="margin-top:6px;">
+          <button class="pill active" onclick="bookSlot('7:30 PM · Hostel Hall', this)">7:30 PM · Hall</button>
+          <button class="pill" onclick="bookSlot('9:00 PM · Stretch Sync', this)">9:00 PM · Stretch</button>
+          <button class="pill" onclick="bookSlot('7:00 AM · Walk Loop', this)">7:00 AM · Walk</button>
+        </div>
+        <p class="sub" id="slot-status" style="margin-top:7px;">Booked: 7:30 PM · Hostel Hall (Aarav &amp; Diya joined)</p>
+      </div>
+
+      <!-- No-Numbers Fuel Check -->
+      <div class="card">
+        <div class="eyebrow">NO-NUMBERS FUEL &amp; HYDRATION</div>
+        <p class="sub" style="margin-bottom:8px;">Zero obsessive calorie counting or medical claims — type everyday Indian food for a simple Fuel Battery.</p>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input class="field" id="meal-in" placeholder="e.g., 2 rotis, rajma, curd &amp; chai" />
+          <button class="pill lime" onclick="checkMealFuel()">Check</button>
+        </div>
+        <div class="grid-3" style="margin-bottom:7px;">
+          <div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">Protein</div><div style="font-weight:800;color:var(--accent);" id="f-pro">68%</div></div>
+          <div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">Energy</div><div style="font-weight:800;color:var(--text-main);" id="f-eng">82%</div></div>
+          <div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">Hydration</div><div style="font-weight:800;color:var(--accent);" id="f-hyd">5/8</div></div>
+        </div>
+        <p class="sub" id="fuel-tip">Tip: Great steady energy — add a katori of dahi or roasted chana later for extra protein.</p>
+        <div class="flex-between" style="margin-top:8px;">
+          <button class="pill" onclick="addWater()">+1 Glass Water</button>
+          <button class="pill" onclick="openModal('modal-credits')">Credits &amp; Safety</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Glass Bottom Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-flow" onclick="switchTab('flow')"><span class="ico">⚡</span><span>Flow</span></button>
+    <button class="nav-btn" id="nav-form" onclick="switchTab('form')"><span class="ico">🧍</span><span>Form 3D</span></button>
+    <button class="nav-btn" id="nav-play" onclick="switchTab('play')"><span class="ico">🎲</span><span>Play</span></button>
+    <button class="nav-btn" id="nav-squad" onclick="switchTab('squad')"><span class="ico">🤝</span><span>Squad</span></button>
+  </nav>
+
+  <!-- ==================== 3D PERSPECTIVE MODALS ==================== -->
+
+  <!-- Modal 1: AI Workout Haggler -->
+  <div class="modal-bg" id="modal-haggler" onclick="bgClose(event, 'modal-haggler')">
+    <div class="modal-card">
+      <div class="eyebrow">AI WORKOUT HAGGLER · ZERO GUILT</div>
+      <h2 id="hag-title">Rough day? Let's shrink it.</h2>
+      <p class="sub" id="hag-msg" style="margin:6px 0 12px;">Skip the 10-minute routine. Give me 90 seconds of easy squats while music plays and your squad stays powered. Deal?</p>
+      <div class="pill-row" style="margin-bottom:10px;">
+        <button class="pill" onclick="setExcuse('Cramming for exams')">Exams</button>
+        <button class="pill" onclick="setExcuse('Doomscrolling in bed')">In Bed</button>
+        <button class="pill" onclick="setExcuse('Low energy / sore')">Low Energy</button>
+      </div>
+      <button class="btn-primary" onclick="acceptHaggle()">Deal! Log Micro-Win (+5m)</button>
+      <button class="btn-secondary" onclick="haggleEasier()">Haggle Easier (-50%)</button>
+      <button class="btn-secondary" onclick="closeModal('modal-haggler')">Rest Fully Today (Hover Mode)</button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Offline AI Coach Chatbot -->
+  <div class="modal-bg" id="modal-ai" onclick="bgClose(event, 'modal-ai')">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <div>
+          <div class="eyebrow" style="margin:0;">OFFLINE AI COMPANION</div>
+          <h3 style="margin:0;">Zero-Pressure Form &amp; Habit Coach</h3>
+        </div>
+        <button class="pill" onclick="closeModal('modal-ai')">Close</button>
+      </div>
+      <div class="chat-box" id="chat-box"></div>
+      <div class="pill-row" style="margin-bottom:8px;">
+        <button class="pill" onclick="quickAsk('I missed 3 days')">Missed 3 days</button>
+        <button class="pill" onclick="quickAsk('Gym feels scary')">Gym anxiety</button>
+        <button class="pill" onclick="quickAsk('Hostel 5 min plan')">Hostel 5m plan</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input class="field" id="chat-in" placeholder="Ask about form, comeback, or food..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="pill lime" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Sports Watch Circular HUD -->
+  <div class="modal-bg" id="modal-watch" onclick="bgClose(event, 'modal-watch')">
+    <div class="modal-card" style="text-align:center;">
+      <div class="eyebrow">WRIST COMPANION · CIRCULAR HUD</div>
+      <div class="watch-dial">
+        <div style="font-size:10px;font-weight:800;color:var(--accent);letter-spacing:1.5px;">LIVE SESSION</div>
+        <div class="big-num" id="w-reps" style="margin:4px 0;">0</div>
+        <div style="font-size:11px;color:var(--text-sec);">REPS · PACE STEADY</div>
+        <div style="font-size:13px;font-weight:800;color:var(--text-main);margin-top:6px;" id="w-bpm">108 BPM (Est.)</div>
+      </div>
+      <button class="btn-primary" onclick="watchTapRep()">Tap +1 Rep</button>
+      <button class="btn-secondary" onclick="closeModal('modal-watch')">Close Watch HUD</button>
+    </div>
+  </div>
+
+  <!-- Modal 4: 4-Station Circuit TV -->
+  <div class="modal-bg" id="modal-circuit" onclick="bgClose(event, 'modal-circuit')">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <div>
+          <div class="eyebrow" style="margin:0;">CIRCUIT AUTO-PLAYER</div>
+          <h3 style="margin:0;">4-Station Beginner Flow</h3>
+        </div>
+        <button class="pill" onclick="closeModal('modal-circuit')">Close</button>
+      </div>
+      <div class="list-item" style="text-align:center;padding:16px;">
+        <div class="eyebrow" id="cir-step">STATION 1 OF 4</div>
+        <h2 id="cir-name">Incline Desk Push-Ups</h2>
+        <div class="big-num" id="cir-sec" style="margin:8px 0;">00:30</div>
+        <p class="sub" id="cir-tip">Hands shoulder-width, elbows tucked 45°.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="cir-btn" onclick="toggleCircuit()">Start Circuit</button>
+        <button class="btn-secondary" onclick="nextCircuit()">Skip Station</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Shareable Squad Sweat Receipt PNG -->
+  <div class="modal-bg" id="modal-receipt" onclick="bgClose(event, 'modal-receipt')">
+    <div class="modal-card" style="text-align:center;">
+      <div class="eyebrow">GEN Z SHARE CARD · THERMAL RECEIPT</div>
+      <canvas id="receiptCanvas" width="320" height="410" style="width:100%;max-width:300px;border-radius:14px;border:1px solid var(--border);margin:8px auto;display:block;"></canvas>
+      <button class="btn-primary" onclick="downloadReceipt()">Download PNG for Stories</button>
+      <button class="btn-secondary" onclick="closeModal('modal-receipt')">Close</button>
+    </div>
+  </div>
+
+  <!-- Modal 6: Beginner Training Guide -->
+  <div class="modal-bg" id="modal-guide" onclick="bgClose(event, 'modal-guide')">
+    <div class="modal-card">
+      <div class="eyebrow">BEGINNER TRAINING GLOSSARY</div>
+      <h3>Plain-English Set Types</h3>
+      <div class="list-item" style="margin-top:8px;"><strong>Warm-up:</strong> Light, easy reps to wake up joints safely.</div>
+      <div class="list-item"><strong>Working Set:</strong> Your main comfortable sets with 2–3 reps left in reserve (RIR 2–3).</div>
+      <div class="list-item"><strong>RIR (Reps in Reserve):</strong> How many clean reps you could still do when stopping. Beginners thrive at RIR 2–3.</div>
+      <div class="list-item"><strong>Light / Deload:</strong> Lower-effort movement that keeps your habit alive without exhaustion.</div>
+      <button class="btn-primary" style="margin-top:8px;" onclick="closeModal('modal-guide')">Got It</button>
+    </div>
+  </div>
+
+  <!-- Modal 7: Custom Exercise Creator -->
+  <div class="modal-bg" id="modal-custom-ex" onclick="bgClose(event, 'modal-custom-ex')">
+    <div class="modal-card">
+      <div class="eyebrow">CUSTOM MOVEMENT BUILDER</div>
+      <h3>Add Your Own Movement</h3>
+      <input class="field" id="cex-name" placeholder="Movement name (e.g., Hostel Chair Dip)" style="margin:8px 0;" />
+      <div class="grid-2" style="margin-bottom:8px;">
+        <select class="field" id="cex-muscle">
+          <option>Chest</option><option>Legs</option><option>Back</option><option>Core</option><option>Mobility</option>
+        </select>
+        <select class="field" id="cex-place">
+          <option>Hostel</option><option>Home</option><option>Gym</option><option>Park</option>
+        </select>
+      </div>
+      <input class="field" id="cex-cue" placeholder="Hand / foot placement cue" style="margin-bottom:10px;" />
+      <button class="btn-primary" onclick="saveCustomExercise()">Save to Offline Vault</button>
+      <button class="btn-secondary" onclick="closeModal('modal-custom-ex')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Modal 8: Credits & Safety -->
+  <div class="modal-bg" id="modal-credits" onclick="bgClose(event, 'modal-credits')">
+    <div class="modal-card">
+      <div class="eyebrow">CREDITS, PRIVACY &amp; SAFETY</div>
+      <h3>Built Honest &amp; Beginner-Safe</h3>
+      <p class="sub" style="margin:7px 0;"><strong>No Medical Claims:</strong> KINETIK offers general beginner movement &amp; habit guidance only — never medical advice or extreme dieting.</p>
+      <p class="sub" style="margin:7px 0;"><strong>100% Local &amp; Private:</strong> Zero login, zero API keys in source code, zero real user personal data. All sample squad profiles are fictional.</p>
+      <p class="sub" style="margin:7px 0;"><strong>Open-Source Inspiration:</strong> Offline-first ergonomics inspired by community projects like GymMane, Ironvellum, AnotaGym, Rite, and RepDB. Built from scratch in vanilla HTML5 Canvas, Web Audio API, and CSS.</p>
+      <button class="btn-primary" style="margin-top:8px;" onclick="closeModal('modal-credits')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORE_KEY = "kinetik_state_v1";
+
+  var DEFAULT_EXERCISES = [
+    { id: "pushup", name: "Incline / Standard Push-Up", muscle: "Chest", place: "Hostel", anim: "pushup", hands: "Slightly wider than shoulders, fingers splayed 15 deg", feet: "Hip-width apart, heels pressed back", angle: "Elbows tucked 45 deg (avoid 85 deg flare)" },
+    { id: "squat", name: "Bodyweight Box Squat", muscle: "Legs", place: "Hostel", anim: "squat", hands: "Extended forward at chest height for balance", feet: "Shoulder-width, toes angled 15 deg outward", angle: "Knees track over middle toes, hip crease ~90 deg" },
+    { id: "wallsit", name: "90-Deg Wall Sit", muscle: "Legs", place: "Hostel", anim: "wallsit", hands: "Resting lightly on walls or hips (not knees)", feet: "Shins vertical, heels directly under knees", angle: "Knees at 90 deg, lower back flat against wall" },
+    { id: "plank", name: "Forearm Micro-Plank", muscle: "Core", place: "Home", anim: "plank", hands: "Forearms parallel, palms flat and relaxed", feet: "Toes tucked, legs straight without locking", angle: "Straight 176 deg line from shoulders to ankles" },
+    { id: "lunge", name: "Reverse Assisted Lunge", muscle: "Legs", place: "Home", anim: "lunge", hands: "On hips or light fingertip touch on chair", feet: "Railroad-track width (not tightrope)", angle: "Both knees bend toward 90 deg, upright torso" },
+    { id: "glute", name: "Floor Glute Bridge", muscle: "Legs", place: "Home", anim: "squat", hands: "Palms flat beside hips pressing into floor", feet: "Heels 15 cm from glutes, hip-width", angle: "Straight shoulder-hip-knee line at top" },
+    { id: "row", name: "Backpack Bent-Over Row", muscle: "Back", place: "Hostel", anim: "squat", hands: "Firm grip on top handle, wrists neutral", feet: "Hip-width with soft knee bend", angle: "Pull elbows back at 45 deg toward pockets" },
+    { id: "wallangel", name: "Wall Posture Angels", muscle: "Mobility", place: "Hostel", anim: "wallsit", hands: "Back of wrists lightly touching wall", feet: "One foot-length away from wall", angle: "Ribs down, slide arms slowly from W to Y" },
+    { id: "calf", name: "Stair / Floor Calf Raise", muscle: "Legs", place: "Hostel", anim: "squat", hands: "Light touch on wall or desk for balance", feet: "Hip-width, weight across big-toe ball", angle: "Full 2-second pause at top rise" },
+    { id: "deadbug", name: "Slow Dead Bug", muscle: "Core", place: "Home", anim: "plank", hands: "Reaching straight above shoulders", feet: "Shins parallel to floor at 90 deg", angle: "Lower back stays gently glued to mat" },
+    { id: "birddog", name: "Quadruped Bird Dog", muscle: "Back", place: "Home", anim: "plank", hands: "Directly under shoulders, fingers wide", feet: "Knees under hips, extend heel straight back", angle: "Level hips with zero lower-back arch" },
+    { id: "jacks", name: "Low-Impact Step Jacks", muscle: "Cardio", place: "Hostel", anim: "squat", hands: "Smooth arc overhead without shrugging", feet: "Soft quiet step-outs (hostel-friendly)", angle: "Soft knee landing, rhythmic breathing" },
+    { id: "deskpush", name: "Desk / Wall Push-Up", muscle: "Chest", place: "Hostel", anim: "pushup", hands: "Edge of sturdy desk, wrists straight", feet: "Step back 60 cm, body in clean plank", angle: "Elbows 45 deg, chest taps desk line" },
+    { id: "chairdip", name: "Assisted Chair Dip", muscle: "Chest", place: "Hostel", anim: "wallsit", hands: "Fingers wrapping front edge of sturdy chair", feet: "Bent knees close for beginner support", angle: "Lower only to 90 deg elbow bend" },
+    { id: "dbpress", name: "Corner Dumbbell Press", muscle: "Chest", place: "Gym", anim: "pushup", hands: "Neutral palms facing in, wrists stacked", feet: "Planted flat for stable base", angle: "Elbows 45 deg off ribcage" },
+    { id: "goblet", name: "Goblet Squat (1 Dumbbell)", muscle: "Legs", place: "Gym", anim: "squat", hands: "Cup top head of dumbbell close to sternum", feet: "Slightly wider than shoulders, toes 20 deg", angle: "Elbows drop inside knees smoothly" },
+    { id: "latpull", name: "Seated Lat Pulldown", muscle: "Back", place: "Gym", anim: "wallsit", hands: "Just outside shoulder width, thumbs over", feet: "Flat on floor, thighs snug under pad", angle: "Pull bar toward collarbone, slight lean" },
+    { id: "facepull", name: "Cable Face Pull", muscle: "Back", place: "Gym", anim: "wallsit", hands: "Neutral rope grip pulling toward ears", feet: "Staggered stance for balance", angle: "External rotation at 90 deg elbow bend" },
+    { id: "parkwalk", name: "Brisk 5-Min Park Loop", muscle: "Cardio", place: "Park", anim: "lunge", hands: "Relaxed 90 deg arm swing", feet: "Heel-to-toe roll, conversational pace", angle: "Tall posture, shoulders away from ears" },
+    { id: "benchstep", name: "Park Bench Step-Up", muscle: "Legs", place: "Park", anim: "lunge", hands: "Natural swing or on hips", feet: "Whole foot planted on bench top", angle: "Drive through front heel, controlled drop" },
+    { id: "catcow", name: "Desk-Break Cat-Cow", muscle: "Mobility", place: "Home", anim: "plank", hands: "Stacked cleanly under shoulders", feet: "Tops of feet relaxed on floor", angle: "Smooth wave through mid-spine" },
+    { id: "tspine", name: "Open-Book Thoracic Twist", muscle: "Mobility", place: "Home", anim: "plank", hands: "Sweep top hand across chest to floor", feet: "Top knee anchored at 90 deg", angle: "Follow moving hand with eyes" },
+    { id: "mclimb", name: "Slow Mountain Climber", muscle: "Core", place: "Hostel", anim: "pushup", hands: "Stacked under shoulders, index forward", feet: "Drive one knee slowly toward chest", angle: "Hips stay level, no bouncing" },
+    { id: "shrug", name: "Shoulder Roll Reset", muscle: "Mobility", place: "Hostel", anim: "wallsit", hands: "Arms heavy at sides", feet: "Hip-width, soft knees", angle: "Slow 360 deg backward circles" },
+    { id: "knee_pu", name: "Knee-Supported Push-Up", muscle: "Chest", place: "Home", anim: "pushup", hands: "Shoulder-width + 5 cm, spread fingers", feet: "Knees on folded towel, shins relaxed", angle: "Straight head-to-knee line, 45 deg elbows" },
+    { id: "diam_pu", name: "Diamond Tricep Push-Up", muscle: "Chest", place: "Home", anim: "pushup", hands: "Thumbs and index form narrow triangle", feet: "Hip-width for extra stability", angle: "Elbows hug ribcage cleanly" },
+    { id: "split_sq", name: "Beginner Split Squat", muscle: "Legs", place: "Home", anim: "lunge", hands: "Light touch on wall or hips", feet: "2.5 feet apart front-to-back", angle: "Drop straight down, front knee tracks toe" },
+    { id: "hip_hinge", name: "Dowel / Towel Hip Hinge", muscle: "Back", place: "Hostel", anim: "squat", hands: "Hands sliding down thighs", feet: "Hip-width, 15 deg soft knee bend", angle: "Push hips back while spine stays flat" },
+    { id: "superman", name: "Floor Superman Hold", muscle: "Back", place: "Home", anim: "plank", hands: "Arms in soft Y overhead", feet: "Lift legs 5 cm, keep neck neutral", angle: "Gaze at floor, gentle glute squeeze" },
+    { id: "side_plk", name: "Knee Side Plank", muscle: "Core", place: "Home", anim: "plank", hands: "Bottom elbow directly beneath shoulder", feet: "Knees bent 90 deg stacked cleanly", angle: "Lift hips into straight side bridge" },
+    { id: "hollow", name: "Tucked Hollow Hold", muscle: "Core", place: "Home", anim: "plank", hands: "Reaching past hips, shoulders off mat", feet: "Knees tucked over hips", angle: "Lower back stays pressed into floor" },
+    { id: "band_pull", name: "Resistance Band Pull-Apart", muscle: "Back", place: "Hostel", anim: "wallsit", hands: "Shoulder-width grip, palms up", feet: "Tall athletic stance", angle: "Squeeze shoulder blades together gently" },
+    { id: "db_curl", name: "Alternating Hammer Curl", muscle: "Back", place: "Gym", anim: "wallsit", hands: "Thumbs pointing up, wrists locked", feet: "Hip-width, zero torso sway", angle: "Elbows pinned by ribcage" },
+    { id: "march", name: "High-Knee Quiet March", muscle: "Cardio", place: "Hostel", anim: "lunge", hands: "Opposite arm drives to cheek height", feet: "Land silently on mid-foot", angle: "Knee lifts to hip crease" },
+    { id: "ham_str", name: "Seated Hamstring Release", muscle: "Mobility", place: "Hostel", anim: "wallsit", hands: "Reach gently toward shin", feet: "Front heel down, toes up", angle: "Hinge from hips with tall chest" },
+    { id: "neck_rel", name: "Screen-Break Neck Tilt", muscle: "Mobility", place: "Hostel", anim: "wallsit", hands: "Opposite hand reaches gently down", feet: "Seated or standing tall", angle: "Ear toward shoulder, hold 15 sec" }
+  ];
+
+  var DEFAULT_STATE = {
+    place: "Hostel",
+    energy: 65,
+    altitude: 142,
+    vaultPts: 88,
+    vaultCracked: false,
+    dominoTiles: 14,
+    chapterPts: 29,
+    chapterEp: 1,
+    scrollMeters: 60,
+    livePresence: true,
+    rpgMode: false,
+    unit: "kg",
+    unilateral: false,
+    water: 5,
+    fuelPro: 68,
+    fuelEng: 82,
+    dayStreak: 14,
+    selectedEx: "pushup",
+    exNotes: { pushup: "Keep ribs tucked and breathe out on the press." },
+    customExercises: [],
+    ladderPrs: { "Wall": 15, "Desk": 12, "Knee": 10, "Standard": 8, "Diamond": 4 },
+    setsLog: [
+      { ex: "Incline / Standard Push-Up", type: "Working", wt: 0, reps: 10, rir: 2, score: 18, time: "Today" },
+      { ex: "Bodyweight Box Squat", type: "Working", wt: 0, reps: 12, rir: 2, score: 21, time: "Today" }
+    ],
+    rotation: [
+      { day: "Mon", mode: "Move" }, { day: "Tue", mode: "Rest" },
+      { day: "Wed", mode: "Move" }, { day: "Thu", mode: "Move" },
+      { day: "Fri", mode: "Rest" }, { day: "Sat", mode: "Move" },
+      { day: "Sun", mode: "Flex" }
+    ],
+    bodyStats: [
+      { d: "W1", wt: 69.2, waist: 82.0, steps: 5400 },
+      { d: "W2", wt: 68.9, waist: 81.5, steps: 6200 },
+      { d: "W3", wt: 68.7, waist: 81.2, steps: 6850 },
+      { d: "W4", wt: 68.4, waist: 81.0, steps: 7400 }
+    ],
+    squad: [
+      { name: "Aarav", status: "Training Now · Hostel", hover: false, reps: 42, live: true },
+      { name: "Diya", status: "Ghost Ready · 6m Push-Ups", hover: false, reps: 38, live: false },
+      { name: "Meera", status: "Done · 3m Desk Mobility", hover: false, reps: 26, live: false },
+      { name: "Kabir", status: "Hover Mode · Busy 2 days (Zero Guilt)", hover: true, reps: 14, live: false }
+    ],
+    heatmap: [
+      1,2,0,2,3,1,0,2,3,2,1,0,
+      2,3,1,0,2,2,1,3,2,0,2,3,
+      1,0,2,3,2,1,2,0,3,2,3,3
+    ]
+  };
+
+  var state = loadState();
+  var activeTab = "flow";
+  var flowSub = "anti";
+  var playSub = "domino";
+  var squadStage = "vault";
+
+  /* Audio Synth Engine (Web Audio API, zero external assets) */
+  var audioCtx = null;
+  var masterVol = 0.65;
+  var volLocked = false;
+  var repBeatLayer = 0;
+
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function playTone(freq, dur, type, gainVal) {
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = type || "triangle";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      var vol = Math.max(0.001, (gainVal || 0.16) * masterVol);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + (dur || 0.16));
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + (dur || 0.16));
+    } catch (e) {}
+  }
+
+  function playRepChord(layer) {
+    var scale = [130.8, 164.8, 196.0, 261.6, 329.6, 392.0, 523.2];
+    var f = scale[layer % scale.length];
+    playTone(f, 0.18, "sawtooth", 0.14);
+    setTimeout(function() { playTone(f * 1.5, 0.14, "triangle", 0.11); }, 65);
+  }
+
+  /* Persistence */
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      var parsed = JSON.parse(raw);
+      var merged = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      for (var k in parsed) {
+        if (Object.prototype.hasOwnProperty.call(parsed, k)) merged[k] = parsed[k];
+      }
+      if (!Array.isArray(merged.squad) || merged.squad.length < 4) merged.squad = DEFAULT_STATE.squad.slice();
+      if (!Array.isArray(merged.rotation) || merged.rotation.length < 7) merged.rotation = DEFAULT_STATE.rotation.slice();
+      if (!Array.isArray(merged.heatmap) || merged.heatmap.length < 24) merged.heatmap = DEFAULT_STATE.heatmap.slice();
+      if (!Array.isArray(merged.bodyStats) || merged.bodyStats.length < 2) merged.bodyStats = DEFAULT_STATE.bodyStats.slice();
+      if (!Array.isArray(merged.customExercises)) merged.customExercises = [];
+      return merged;
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function getAllExercises() {
+    return DEFAULT_EXERCISES.concat(state.customExercises || []);
+  }
+
+  function getCurrentExercise() {
+    var list = getAllExercises();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === state.selectedEx) return list[i];
+    }
+    return list[0];
+  }
+
+  /* Toast & Modals */
+  var toastTimer = null;
+  function toastMsg(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2300);
+  }
+
+  function openModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add("open");
+    playTone(340, 0.08, "sine", 0.09);
+  }
+
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
+
+  function bgClose(ev, id) {
+    if (ev.target && ev.target.id === id) closeModal(id);
+  }
+
+  /* Tab & Sub-Tab Switching */
+  function switchTab(tab) {
+    activeTab = tab;
+    var tabs = ["flow", "form", "play", "squad"];
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      var sec = document.getElementById("tab-" + t);
+      var nav = document.getElementById("nav-" + t);
+      if (sec) sec.classList.toggle("active", t === tab);
+      if (nav) nav.classList.toggle("active", t === tab);
+    }
+    document.getElementById("appScroll").scrollTop = 0;
+    if (tab === "play") {
+      drawPlateCanvas();
+      drawSparkline();
+    }
+    playTone(280, 0.06, "triangle", 0.07);
+  }
+
+  function setFlowSub(sub) {
+    flowSub = sub;
+    document.getElementById("fseg-anti").classList.toggle("active", sub === "anti");
+    document.getElementById("fseg-log").classList.toggle("active", sub === "log");
+    document.getElementById("flow-sub-anti").style.display = sub === "anti" ? "block" : "none";
+    document.getElementById("flow-sub-log").style.display = sub === "log" ? "block" : "none";
+  }
+
+  function setPlaySub(sub) {
+    playSub = sub;
+    var subs = ["domino", "loop", "tools"];
+    for (var i = 0; i < subs.length; i++) {
+      document.getElementById("pseg-" + subs[i]).classList.toggle("active", subs[i] === sub);
+      document.getElementById("play-sub-" + subs[i]).style.display = subs[i] === sub ? "block" : "none";
+    }
+    if (sub === "tools") {
+      drawPlateCanvas();
+      drawSparkline();
+    }
+  }
+
+  /* ==================== TAB 1 LOGIC ==================== */
+  function nfcTapIn() {
+    playTone(523, 0.1, "sine", 0.15);
+    setTimeout(function() { playTone(659, 0.14, "sine", 0.15); }, 90);
+    state.altitude += 2;
+    saveState();
+    renderAll();
+    toastMsg("NFC Tap-In: Checked into " + state.place + " (+2m Altitude)");
+  }
+
+  function toggleLivePresence() {
+    state.livePresence = !state.livePresence;
+    saveState();
+    renderFlowHeader();
+    toastMsg(state.livePresence ? "Squad sees you as Training Now" : "Stealth mode active");
+  }
+
+  function toggleRpgMode() {
+    state.rpgMode = !state.rpgMode;
+    saveState();
+    renderFlowHeader();
+    updateEnergy(state.energy);
+    toastMsg(state.rpgMode ? "Fantasy Quest wording active" : "Plain beginner wording active");
+  }
+
+  function renderFlowHeader() {
+    var liveBtn = document.getElementById("btn-live");
+    var liveTxt = document.getElementById("live-txt");
+    liveBtn.classList.toggle("active", state.livePresence);
+    liveTxt.textContent = state.livePresence ? "Training Now" : "Stealth Mode";
+    document.getElementById("btn-rpg").textContent = state.rpgMode ? "RPG Quest Mode" : "Plain Mode";
+    document.getElementById("day-num").textContent = state.dayStreak;
+    document.getElementById("hero-alt").textContent = state.altitude;
+  }
+
+  function setPlace(place) {
+    state.place = place;
+    saveState();
+    var btns = document.querySelectorAll("#place-pills button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-place") === place);
+    }
+    updateEnergy(state.energy);
+    renderExerciseVault();
+    toastMsg("Filtered flows for " + place);
+  }
+
+  function updateEnergy(val) {
+    var v = parseInt(val, 10) || 65;
+    state.energy = v;
+    saveState();
+    var tag = document.getElementById("energy-tag");
+    var title = document.getElementById("hero-title");
+    var sub = document.getElementById("hero-sub");
+    if (v <= 30) {
+      tag.textContent = v + "% Low Battery";
+      title.textContent = state.rpgMode ? "90s Campfire Recovery Rite" : "90-Sec Desk & Shoulder Reset";
+      sub.textContent = "Zero pressure. Even 90 seconds of gentle mobility moves your squad forward.";
+    } else if (v <= 70) {
+      tag.textContent = v + "% Steady";
+      title.textContent = state.rpgMode ? "6-Min Ascent Trial (" + state.place + ")" : "6-Min Guided " + state.place + " Flow";
+      sub.textContent = "Beginner-paced push-ups, squats, and posture reset with 3D angle cues.";
+    } else {
+      tag.textContent = v + "% Charged";
+      title.textContent = state.rpgMode ? "12-Min Kinetic Vanguard" : "12-Min Full-Body " + state.place + " Boost";
+      sub.textContent = "High-energy circuit with live beat synth and 2x squad vault progress.";
+    }
+  }
+
+  function startFlowSession() {
+    switchTab("form");
+    toastMsg("3D Form Coach ready — press +1 Rep or Spacebar!");
+  }
+
+  /* Haggler Modal */
+  var haggleLevel = 0;
+  var haggleSteps = [
+    { t: "Rough day? Let's shrink it.", m: "Skip the full plan. Give me 90 seconds of easy wall-sit while scrolling Reels and your squad stays powered. Deal?" },
+    { t: "Still too much? Half again.", m: "Okay, 45 seconds of slow shoulder rolls right where you're sitting. Still counts for today's momentum." },
+    { t: "Final micro-deal (Zero guilt)", m: "Just 3 deep breaths + stand up and stretch for 20 seconds. Coming back tomorrow stays effortless." }
+  ];
+
+  function openHaggler() {
+    haggleLevel = 0;
+    document.getElementById("hag-title").textContent = haggleSteps[0].t;
+    document.getElementById("hag-msg").textContent = haggleSteps[0].m;
+    openModal("modal-haggler");
+  }
+
+  function setExcuse(exc) {
+    document.getElementById("hag-title").textContent = exc + "? Totally fair.";
+    if (exc.indexOf("Exams") >= 0) {
+      document.getElementById("hag-msg").textContent = "Keep your notes open — do 30 seconds of standing calf raises while revising one page. Deal?";
+    } else if (exc.indexOf("Bed") >= 0) {
+      document.getElementById("hag-msg").textContent = "Stay near the bed — 8 gentle glute bridges on the mattress and your Hover shield stays glowing.";
+    } else {
+      document.getElementById("hag-msg").textContent = "Let's switch to a 45-second spine stretch. Zero sweat, 100% habit intact.";
+    }
+    playTone(300, 0.08, "sine", 0.1);
+  }
+
+  function haggleEasier() {
+    haggleLevel = Math.min(haggleLevel + 1, haggleSteps.length - 1);
+    document.getElementById("hag-title").textContent = haggleSteps[haggleLevel].t;
+    document.getElementById("hag-msg").textContent = haggleSteps[haggleLevel].m;
+    playTone(250, 0.09, "triangle", 0.1);
+  }
+
+  function acceptHaggle() {
+    state.altitude += 5;
+    state.dominoTiles += 1;
+    chargeVaultSilent(4);
+    saveState();
+    renderAll();
+    closeModal("modal-haggler");
+    playRepChord(4);
+    toastMsg("Micro-win logged! +5m Altitude & +1 Domino Tile");
+  }
+
+  /* Crowd Checker */
+  var crowdSpaces = [
+    { name: "Hostel Gym Corner", pct: 24, status: "Quiet · Beginner Friendly" },
+    { name: "Block B Rooftop", pct: 15, status: "Almost Empty · Breezy" },
+    { name: "Campus Main Gym", pct: 74, status: "Busy · Try 1-Corner Mode" }
+  ];
+
+  function renderCrowd() {
+    var box = document.getElementById("crowd-list");
+    var html = "";
+    for (var i = 0; i < crowdSpaces.length; i++) {
+      var c = crowdSpaces[i];
+      var col = c.pct < 35 ? "#B7FF00" : (c.pct < 65 ? "#FFB84D" : "#FF5D5D");
+      html += '<div class="list-item"><div class="flex-between"><strong style="font-size:12px;">' + c.name + '</strong><span style="font-size:11px;font-weight:800;color:' + col + ';">' + c.pct + '% · ' + c.status + '</span></div>' +
+        '<div class="bar-track" style="height:6px;margin:5px 0 0;"><div class="bar-fill" style="width:' + c.pct + '%;background:' + col + ';"></div></div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function refreshCrowd() {
+    for (var i = 0; i < crowdSpaces.length; i++) {
+      var delta = Math.floor(Math.random() * 16) - 8;
+      crowdSpaces[i].pct = Math.max(8, Math.min(92, crowdSpaces[i].pct + delta));
+      crowdSpaces[i].status = crowdSpaces[i].pct < 35 ? "Quiet · Ideal Now" : (crowdSpaces[i].pct < 65 ? "Moderate" : "Busy · Try Room Flow");
+    }
+    renderCrowd();
+    toastMsg("Updated live space crowd levels");
+  }
+
+  /* Scroll Tax */
+  function updateScrollTax(val) {
+    var m = parseInt(val, 10) || 60;
+    state.scrollMeters = m;
+    document.getElementById("scroll-debt-pill").textContent = m + "m thumb scroll";
+    var reps = Math.max(5, Math.round(m / 7));
+    document.getElementById("scroll-task").textContent = "Counter-move: " + Math.round(m * 0.5) + "s Wall Sit + " + reps + " Desk Push-Ups";
+  }
+
+  function payScrollTax() {
+    state.altitude += 4;
+    state.dominoTiles += 1;
+    chargeVaultSilent(5);
+    saveState();
+    renderAll();
+    playRepChord(5);
+    toastMsg("Scroll Tax cleared! +4m Altitude & +5 Vault Effort");
+  }
+
+  /* CHAPTER Story */
+  function renderChapter() {
+    var pct = Math.min(100, Math.round((state.chapterPts / 40) * 100));
+    document.getElementById("chap-title").textContent = "Ep " + state.chapterEp + ": Escape Sector 0" + (8 + state.chapterEp);
+    document.getElementById("chap-bar").style.width = pct + "%";
+    document.getElementById("chap-pts").textContent = state.chapterPts + " / 40";
+  }
+
+  function voteChapter(branch) {
+    state.chapterPts += 6;
+    state.altitude += 3;
+    if (state.chapterPts >= 40) {
+      state.chapterPts = 4;
+      state.chapterEp += 1;
+      toastMsg("Episode unlocked! Squad entered Sector 0" + (8 + state.chapterEp));
+    } else {
+      toastMsg("Voted Branch " + branch + " (+6 Story Reps)");
+    }
+    saveState();
+    renderAll();
+    playRepChord(2);
+  }
+
+  function triggerMicro(label, pts) {
+    state.altitude += pts;
+    state.dominoTiles += 1;
+    chargeVaultSilent(4);
+    saveState();
+    renderAll();
+    playRepChord(3);
+    toastMsg("Done: " + label + " (+" + pts + "m)");
+  }
+
+  /* 7-Day Rotation */
+  function renderRotation() {
+    var el = document.getElementById("rotation-grid");
+    var html = "";
+    for (var i = 0; i < state.rotation.length; i++) {
+      var r = state.rotation[i];
+      var cls = r.mode === "Move" ? "pill active" : "pill";
+      html += '<button class="' + cls + '" style="flex-direction:column;padding:7px 4px;border-radius:11px;justify-content:center;" onclick="cycleRot(' + i + ')"><span>' + r.day + '</span><span style="font-size:9.5px;opacity:0.85;">' + r.mode + '</span></button>';
+    }
+    el.innerHTML = html;
+  }
+
+  function cycleRot(idx) {
+    var order = ["Move", "Rest", "Flex"];
+    var cur = order.indexOf(state.rotation[idx].mode);
+    state.rotation[idx].mode = order[(cur + 1) % order.length];
+    saveState();
+    renderRotation();
+  }
+
+  /* Set Logger & Auto Rest Timer */
+  var restSec = 45;
+  var restInt = null;
+
+  function populateLogDropdown() {
+    var sel = document.getElementById("log-ex");
+    var list = getAllExercises();
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      html += '<option value="' + list[i].id + '">' + list[i].name + '</option>';
+    }
+    sel.innerHTML = html;
+    sel.value = state.selectedEx;
+    loadExNote();
+  }
+
+  function loadExNote() {
+    var id = document.getElementById("log-ex").value;
+    document.getElementById("log-note").value = (state.exNotes && state.exNotes[id]) ? state.exNotes[id] : "";
+  }
+
+  function saveExNote() {
+    var id = document.getElementById("log-ex").value;
+    if (!state.exNotes) state.exNotes = {};
+    state.exNotes[id] = document.getElementById("log-note").value;
+    saveState();
+    renderBlueprint();
+  }
+
+  function toggleUnit() {
+    state.unit = state.unit === "kg" ? "lb" : "kg";
+    document.getElementById("unit-pill").textContent = state.unit;
+    saveState();
+  }
+
+  function toggleUnilateral() {
+    state.unilateral = !state.unilateral;
+    document.getElementById("uni-btn").textContent = state.unilateral ? "Unilateral (L + R)" : "Bilateral (Both)";
+    document.getElementById("uni-btn").classList.toggle("active", state.unilateral);
+  }
+
+  function logSetNow() {
+    var exId = document.getElementById("log-ex").value;
+    var exObj = getAllExercises().filter(function(x) { return x.id === exId; })[0] || DEFAULT_EXERCISES[0];
+    var type = document.getElementById("log-type").value;
+    var wt = parseFloat(document.getElementById("log-wt").value) || 0;
+    var reps = Math.max(1, parseInt(document.getElementById("log-reps").value, 10) || 10);
+    var rir = parseInt(document.getElementById("log-rir").value, 10) || 2;
+    /* Body-scaled fair effort score: rewards effort regardless of heavy weight */
+    var score = Math.round(reps * (1 + (4 - rir) * 0.22) * (state.unilateral ? 1.25 : 1) + (wt * 0.15));
+    state.setsLog.unshift({ ex: exObj.name, type: type, wt: wt, reps: reps, rir: rir, score: score, time: "Just now" });
+    if (state.setsLog.length > 10) state.setsLog.pop();
+    state.altitude += 4;
+    state.dominoTiles += 1;
+    chargeVaultSilent(5);
+    saveState();
+    renderAll();
+    startRest(45);
+    playRepChord(repBeatLayer++);
+    toastMsg("Logged! Fair Effort +" + score + " · Rest Timer Started");
+  }
+
+  function renderSetsLog() {
+    var box = document.getElementById("recent-sets");
+    var html = "";
+    var list = state.setsLog.slice(0, 4);
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      html += '<div class="list-item flex-between"><div><strong style="font-size:12px;">' + s.ex + '</strong><div class="sub">' + s.type + ' · ' + (s.wt > 0 ? s.wt + state.unit + ' × ' : 'Bodyweight × ') + s.reps + ' (RIR ' + s.rir + ')</div></div><span class="pill active">+' + s.score + '</span></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function startRest(sec) {
+    clearInterval(restInt);
+    restSec = sec;
+    updateRestLabel();
+    restInt = setInterval(function() {
+      restSec--;
+      updateRestLabel();
+      if (restSec <= 0) {
+        clearInterval(restInt);
+        playTone(660, 0.18, "sine", 0.18);
+        setTimeout(function() { playTone(880, 0.22, "sine", 0.18); }, 160);
+        toastMsg("Rest complete — ready when you are!");
+      }
+    }, 1000);
+  }
+
+  function stopRest() {
+    clearInterval(restInt);
+    restSec = 0;
+    updateRestLabel();
+  }
+
+  function updateRestLabel() {
+    var m = Math.floor(Math.max(0, restSec) / 60);
+    var s = Math.max(0, restSec) % 60;
+    document.getElementById("rest-readout").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  /* Rite Multi-Mode Timer */
+  var riteMode = "HIIT";
+  var riteSec = 20;
+  var riteRun = false;
+  var riteInt = null;
+  var riteRound = 1;
+  var riteWork = true;
+
+  function setRiteMode(m) {
+    riteMode = m;
+    document.getElementById("rm-hiit").classList.toggle("active", m === "HIIT");
+    document.getElementById("rm-emom").classList.toggle("active", m === "EMOM");
+    document.getElementById("rm-free").classList.toggle("active", m === "FREE");
+    resetRite();
+  }
+
+  function resetRite() {
+    clearInterval(riteInt);
+    riteRun = false;
+    riteRound = 1;
+    riteWork = true;
+    riteSec = riteMode === "HIIT" ? 20 : (riteMode === "EMOM" ? 60 : 0);
+    updateRiteUI();
+  }
+
+  function toggleRite() {
+    if (riteRun) {
+      clearInterval(riteInt);
+      riteRun = false;
+      return;
+    }
+    riteRun = true;
+    riteInt = setInterval(function() {
+      if (riteMode === "FREE") {
+        riteSec++;
+      } else {
+        riteSec--;
+        if (riteSec <= 0) {
+          playTone(580, 0.15, "triangle", 0.16);
+          if (riteMode === "HIIT") {
+            riteWork = !riteWork;
+            riteSec = riteWork ? 20 : 10;
+            if (riteWork) riteRound++;
+          } else {
+            riteRound++;
+            riteSec = 60;
+          }
+        }
+      }
+      updateRiteUI();
+    }, 1000);
+  }
+
+  function updateRiteUI() {
+    var m = Math.floor(riteSec / 60);
+    var s = riteSec % 60;
+    document.getElementById("rite-clock").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    document.getElementById("rite-phase").textContent = riteMode + " · Round " + riteRound + (riteMode === "HIIT" ? (riteWork ? " (Move)" : " (Breathe)") : "");
+  }
+
+  function copyRoutineCode() {
+    var code = "KINETIK-" + state.place.toUpperCase() + "-E" + state.energy + "-" + state.selectedEx.toUpperCase();
+    try { navigator.clipboard.writeText(code); } catch (e) {}
+    toastMsg("Copied Routine Code: " + code);
+  }
+
+  function importRoutineCode() {
+    var code = prompt("Paste a friend's KINETIK routine code (e.g., KINETIK-HOSTEL-E65-SQUAT):");
+    if (!code) return;
+    if (code.toLowerCase().indexOf("squat") >= 0) state.selectedEx = "squat";
+    else if (code.toLowerCase().indexOf("plank") >= 0) state.selectedEx = "plank";
+    else state.selectedEx = "pushup";
+    saveState();
+    renderAll();
+    toastMsg("Imported friend's routine into Form 3D!");
+  }
+
+  /* ==================== TAB 2: 3D HUMAN BIOMECHANICS ENGINE ==================== */
+  var camYaw = 0.52;
+  var camPitch = 0.24;
+  var camZoom = 1.0;
+  var camFocusY = 0.85;
+  var isDrag = false;
+  var lastX = 0;
+  var lastY = 0;
+  var ikPlay = true;
+  var ikSlow = false;
+  var ikPhase = 0.5;
+  var mistakeMode = false;
+  var muscleMap = false;
+  var showGhost = false;
+  var skinIdx = 0;
+  var SKIN_PALETTES = [
+    { base: "#D5A078", hi: "#EBC09C", sh: "#966644" },
+    { base: "#9C6B49", hi: "#BA8661", sh: "#654028" },
+    { base: "#F0C8A8", hi: "#FFE0C6", sh: "#BD9171" }
+  ];
+
+  function setupHumanDrag() {
+    var c = document.getElementById("humanCanvas");
+    if (!c) return;
+    c.addEventListener("pointerdown", function(e) {
+      isDrag = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("pointermove", function(e) {
+      if (!isDrag) return;
+      camYaw += (e.clientX - lastX) * 0.012;
+      camPitch = Math.max(-0.35, Math.min(1.25, camPitch + (e.clientY - lastY) * 0.01));
+      lastX = e.clientX;
+      lastY = e.clientY;
+      document.getElementById("hud-cam").textContent = "Free 360° Orbit";
+    });
+    window.addEventListener("pointerup", function() { isDrag = false; });
+  }
+
+  function setCamPreset(mode, btn) {
+    if (mode === "hero") { camYaw = 0.52; camPitch = 0.24; camZoom = 1.0; camFocusY = 0.82; }
+    else if (mode === "front") { camYaw = 0.0; camPitch = 0.14; camZoom = 1.05; camFocusY = 0.85; }
+    else if (mode === "side") { camYaw = 1.54; camPitch = 0.14; camZoom = 1.05; camFocusY = 0.78; }
+    else if (mode === "top") { camYaw = 0.1; camPitch = 1.22; camZoom = 1.02; camFocusY = 0.65; }
+    else if (mode === "hands") { camYaw = 0.35; camPitch = 0.52; camZoom = 1.65; camFocusY = 0.32; }
+    document.getElementById("hud-cam").textContent = "Camera: " + mode.toUpperCase();
+    if (btn && btn.parentNode) {
+      var kids = btn.parentNode.querySelectorAll("button");
+      for (var i = 0; i < kids.length; i++) kids[i].classList.remove("active");
+      btn.classList.add("active");
+    }
+  }
+
+  function setMistakeMode(isErr) {
+    mistakeMode = isErr;
+    document.getElementById("btn-exact").classList.toggle("lime", !isErr);
+    document.getElementById("btn-mistake").classList.toggle("lime", isErr);
+    document.getElementById("hud-status").textContent = isErr ? "COMMON MISTAKE · FIX ANGLE" : "EXACT FORM · PALMS LOCKED";
+    document.getElementById("hud-status").style.color = isErr ? "#FF5D5D" : "#B7FF00";
+    document.getElementById("hud-status").style.borderColor = isErr ? "rgba(255,93,93,0.6)" : "rgba(183,255,0,0.45)";
+  }
+
+  function toggleMuscleMap() {
+    muscleMap = !muscleMap;
+    document.getElementById("btn-muscle").classList.toggle("active", muscleMap);
+  }
+
+  function toggleGhost() {
+    showGhost = !showGhost;
+    document.getElementById("btn-ghost").classList.toggle("active", showGhost);
+  }
+
+  function toggleIkPlay() {
+    ikPlay = !ikPlay;
+    document.getElementById("btn-play-ik").textContent = ikPlay ? "Pause" : "Play";
+  }
+
+  function toggleSlowMo() {
+    ikSlow = !ikSlow;
+    document.getElementById("btn-slow").classList.toggle("active", ikSlow);
+  }
+
+  function scrubPhase(val) {
+    ikPlay = false;
+    document.getElementById("btn-play-ik").textContent = "Play";
+    ikPhase = (parseInt(val, 10) || 0) / 100;
+    document.getElementById("phase-pct").textContent = Math.round(ikPhase * 100) + "%";
+  }
+
+  function cycleSkin() {
+    skinIdx = (skinIdx + 1) % SKIN_PALETTES.length;
+    toastMsg("Updated athlete skin tone");
+  }
+
+  function speakCue() {
+    var ex = getCurrentExercise();
+    var text = ex.name + ". Hands: " + ex.hands + ". Target: " + ex.angle;
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.0;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+    toastMsg("Voice cue: " + ex.angle);
+  }
+
+  function setVolume(val) {
+    if (volLocked) {
+      document.getElementById("vol-slider").value = Math.round(masterVol * 100);
+      toastMsg("Volume Guard is locked");
+      return;
+    }
+    masterVol = (parseInt(val, 10) || 0) / 100;
+    document.getElementById("vol-pct").textContent = Math.round(masterVol * 100) + "%";
+  }
+
+  function toggleVolLock() {
+    volLocked = !volLocked;
+    document.getElementById("vol-lock-btn").textContent = volLocked ? "Locked" : "Unlocked";
+    document.getElementById("vol-lock-btn").classList.toggle("active", volLocked);
+  }
+
+  function doFormRep() {
+    repBeatLayer++;
+    playRepChord(repBeatLayer);
+    state.altitude += 2;
+    state.dominoTiles += 1;
+    chargeVaultSilent(3);
+    saveState();
+    renderAll();
+    toastMsg("Rep #" + repBeatLayer + " · Live Beat Layer " + ((repBeatLayer % 4) + 1) + "/4 · +2m");
+  }
+
+  /* 3D Math & Analytic 2-Bone IK */
+  function project3D(p, w, h) {
+    var x = p[0];
+    var y = p[1] - camFocusY;
+    var z = p[2];
+    var cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+    var x1 = x * cy - z * sy;
+    var z1 = x * sy + z * cy;
+    var cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+    var y2 = y * cp - z1 * sp;
+    var z2 = y * sp + z1 * cp;
+    var dist = 3.9 / camZoom;
+    var fov = 265 * camZoom;
+    var s = fov / Math.max(0.6, dist + z2);
+    return { x: w * 0.5 + x1 * s, y: h * 0.56 - y2 * s, z: z2, s: s };
+  }
+
+  function solve2BoneIK(root, target, l1, l2, bendDir) {
+    var dx = target[0] - root[0];
+    var dy = target[1] - root[1];
+    var dz = target[2] - root[2];
+    var d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.001;
+    var clamped = Math.min(l1 + l2 - 0.004, Math.max(Math.abs(l1 - l2) + 0.004, d));
+    var cosA = (l1 * l1 + clamped * clamped - l2 * l2) / (2 * l1 * clamped);
+    cosA = Math.max(-1, Math.min(1, cosA));
+    var a = Math.acos(cosA);
+    var ux = dx / d, uy = dy / d, uz = dz / d;
+    /* Project bendDir orthogonal to root->target */
+    var dot = bendDir[0] * ux + bendDir[1] * uy + bendDir[2] * uz;
+    var bx = bendDir[0] - dot * ux;
+    var by = bendDir[1] - dot * uy;
+    var bz = bendDir[2] - dot * uz;
+    var bl = Math.sqrt(bx * bx + by * by + bz * bz) || 1;
+    bx /= bl; by /= bl; bz /= bl;
+    var along = Math.cos(a) * l1;
+    var perp = Math.sin(a) * l1;
+    return [
+      root[0] + ux * along + bx * perp,
+      root[1] + uy * along + by * perp,
+      root[2] + uz * along + bz * perp
+    ];
+  }
+
+  function computePose(anim, phase, err) {
+    var t = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+    var J = {};
+    if (anim === "pushup" || anim === "plank") {
+      var depth = anim === "plank" ? 0.05 : t * 0.34;
+      var sag = err ? 0.16 : 0.0;
+      var flare = err ? 0.85 : 0.25;
+      var shY = 0.54 - depth;
+      var hipY = 0.44 - depth * 0.55 - sag;
+      J.lFoot = [-0.14, 0.03, -0.78];
+      J.rFoot = [0.14, 0.03, -0.78];
+      J.pelvis = [0, hipY, -0.14];
+      J.chest = [0, shY, 0.34];
+      J.head = [0, shY + 0.06, 0.58];
+      J.lSh = [-0.21, shY, 0.36];
+      J.rSh = [0.21, shY, 0.36];
+      J.lHand = [-0.28, 0.02, 0.38];
+      J.rHand = [0.28, 0.02, 0.38];
+      J.lHip = [-0.12, hipY, -0.14];
+      J.rHip = [0.12, hipY, -0.14];
+      J.lElb = solve2BoneIK(J.lSh, J.lHand, 0.30, 0.29, [-flare, 0.3, -0.9]);
+      J.rElb = solve2BoneIK(J.rSh, J.rHand, 0.30, 0.29, [flare, 0.3, -0.9]);
+      J.lKnee = solve2BoneIK(J.lHip, J.lFoot, 0.42, 0.42, [0, 0.2, 0.5]);
+      J.rKnee = solve2BoneIK(J.rHip, J.rFoot, 0.42, 0.42, [0, 0.2, 0.5]);
+      J.angleTxt = err ? "Elbow 86° (Flare!) · Hip Sag" : "Elbow 45° · Spine 176°";
+      J.padMode = "hands";
+    } else if (anim === "wallsit") {
+      var drop = 0.42 + t * 0.06;
+      var hipZ = -0.34;
+      J.lFoot = [-0.17, 0.03, 0.14];
+      J.rFoot = [0.17, 0.03, 0.14];
+      J.pelvis = [0, drop, hipZ];
+      J.chest = [0, drop + 0.48, hipZ - 0.04];
+      J.head = [0, drop + 0.72, hipZ - 0.02];
+      J.lHip = [-0.13, drop, hipZ];
+      J.rHip = [0.13, drop, hipZ];
+      J.lSh = [-0.20, drop + 0.48, hipZ - 0.03];
+      J.rSh = [0.20, drop + 0.48, hipZ - 0.03];
+      var kneeIn = err ? 0.12 : 0.0;
+      J.lKnee = solve2BoneIK(J.lHip, J.lFoot, 0.44, 0.44, [kneeIn, 0.1, 1]);
+      J.rKnee = solve2BoneIK(J.rHip, J.rFoot, 0.44, 0.44, [-kneeIn, 0.1, 1]);
+      J.lHand = [-0.23, drop + 0.10, hipZ + 0.10];
+      J.rHand = [0.23, drop + 0.10, hipZ + 0.10];
+      J.lElb = solve2BoneIK(J.lSh, J.lHand, 0.29, 0.28, [-0.2, 0, -1]);
+      J.rElb = solve2BoneIK(J.rSh, J.rHand, 0.29, 0.28, [0.2, 0, -1]);
+      J.angleTxt = err ? "Knee Cave! · Shins Slanted" : "Knee 90° · Back Flat on Wall";
+      J.padMode = "wall";
+    } else if (anim === "lunge") {
+      var dip = t * 0.30;
+      J.lFoot = [-0.15, 0.03, 0.36];
+      J.rFoot = [0.15, 0.03, -0.38];
+      J.pelvis = [0, 0.86 - dip, 0.0];
+      J.chest = [0, 1.34 - dip, err ? 0.18 : 0.03];
+      J.head = [0, 1.58 - dip, err ? 0.22 : 0.04];
+      J.lHip = [-0.12, 0.86 - dip, 0.0];
+      J.rHip = [0.12, 0.86 - dip, 0.0];
+      J.lSh = [-0.20, 1.34 - dip, err ? 0.18 : 0.03];
+      J.rSh = [0.20, 1.34 - dip, err ? 0.18 : 0.03];
+      J.lKnee = solve2BoneIK(J.lHip, J.lFoot, 0.44, 0.44, [0, 0.2, 1]);
+      J.rKnee = solve2BoneIK(J.rHip, J.rFoot, 0.44, 0.44, [0, -0.1, 1]);
+      J.lHand = [-0.24, 0.92 - dip, 0.08];
+      J.rHand = [0.24, 0.92 - dip, 0.08];
+      J.lElb = solve2BoneIK(J.lSh, J.lHand, 0.29, 0.28, [-0.4, 0, -0.8]);
+      J.rElb = solve2BoneIK(J.rSh, J.rHand, 0.29, 0.28, [0.4, 0, -0.8]);
+      J.angleTxt = err ? "Torso Pitch Forward!" : "Front Knee 91° · Upright Torso";
+      J.padMode = "feet";
+    } else {
+      /* Squat */
+      var sq = t * 0.42;
+      var hipBack = -t * 0.28;
+      var cave = err ? 0.22 : -0.05;
+      J.lFoot = [-0.19, 0.03, 0.05];
+      J.rFoot = [0.19, 0.03, 0.05];
+      J.pelvis = [0, 0.90 - sq, hipBack];
+      J.chest = [0, 1.38 - sq * 0.92, hipBack + (err ? 0.26 : 0.14)];
+      J.head = [0, 1.62 - sq * 0.90, hipBack + (err ? 0.30 : 0.16)];
+      J.lHip = [-0.13, 0.90 - sq, hipBack];
+      J.rHip = [0.13, 0.90 - sq, hipBack];
+      J.lSh = [-0.21, 1.38 - sq * 0.92, hipBack + 0.14];
+      J.rSh = [0.21, 1.38 - sq * 0.92, hipBack + 0.14];
+      J.lKnee = solve2BoneIK(J.lHip, J.lFoot, 0.45, 0.45, [cave, 0.1, 1]);
+      J.rKnee = solve2BoneIK(J.rHip, J.rFoot, 0.45, 0.45, [-cave, 0.1, 1]);
+      J.lHand = [-0.18, 1.24 - sq * 0.72, 0.48];
+      J.rHand = [0.18, 1.24 - sq * 0.72, 0.48];
+      J.lElb = solve2BoneIK(J.lSh, J.lHand, 0.29, 0.28, [-0.3, -0.5, 0.3]);
+      J.rElb = solve2BoneIK(J.rSh, J.rHand, 0.29, 0.28, [0.3, -0.5, 0.3]);
+      J.angleTxt = err ? "Knee Valgus Cave! · Spine Rounded" : "Knee 92° · Heels Planted";
+      J.padMode = "feet";
+    }
+    return J;
+  }
+
+  function drawTaperedSegment(ctx, a, b, r1, r2, color, hiColor, alpha) {
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 1) return;
+    var nx = -dy / len, ny = dx / len;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    var grad = ctx.createLinearGradient(a.x - nx * r1, a.y - ny * r1, a.x + nx * r1, a.y + ny * r1);
+    grad.addColorStop(0, hiColor);
+    grad.addColorStop(0.55, color);
+    grad.addColorStop(1, "#0B100C");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(a.x + nx * r1, a.y + ny * r1);
+    ctx.lineTo(b.x + nx * r2, b.y + ny * r2);
+    ctx.arc(b.x, b.y, Math.max(1, r2), Math.atan2(ny, nx), Math.atan2(-ny, -nx));
+    ctx.lineTo(a.x - nx * r1, a.y - ny * r1);
+    ctx.arc(a.x, a.y, Math.max(1, r1), Math.atan2(-ny, -nx), Math.atan2(ny, nx));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawArticulatedHand(ctx, wrist, elbow, skin, alpha) {
+    var dx = wrist.x - elbow.x, dy = wrist.y - elbow.y;
+    var baseAng = Math.atan2(dy, dx);
+    var palmR = Math.max(3, 0.042 * wrist.s);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = skin.base;
+    ctx.beginPath();
+    ctx.arc(wrist.x, wrist.y, palmR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = skin.hi;
+    ctx.lineWidth = Math.max(1.2, palmR * 0.32);
+    ctx.lineCap = "round";
+    for (var f = -2; f <= 2; f++) {
+      var ang = baseAng + f * 0.24;
+      var fl = palmR * (f === -2 ? 1.25 : 1.75);
+      ctx.beginPath();
+      ctx.moveTo(wrist.x, wrist.y);
+      ctx.lineTo(wrist.x + Math.cos(ang) * fl, wrist.y + Math.sin(ang) * fl);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawAthlete(ctx, J, w, h, isGhost) {
+    var skin = SKIN_PALETTES[skinIdx];
+    var alpha = isGhost ? 0.36 : 1.0;
+    var topCol = isGhost ? "#7DFF9A" : (muscleMap ? "#B7FF00" : "#1F2A22");
+    var topHi = isGhost ? "#B7FF00" : (muscleMap ? "#E3FF91" : "#35473A");
+    var legCol = isGhost ? "#56D680" : (muscleMap ? "#96E600" : "#18201B");
+    var legHi = isGhost ? "#B7FF00" : (muscleMap ? "#D8FF66" : "#2D3B32");
+    var skinCol = isGhost ? "#84F2A4" : skin.base;
+    var skinHi = isGhost ? "#C7FFD4" : skin.hi;
+
+    var P = {};
+    for (var k in J) {
+      if (Array.isArray(J[k])) P[k] = project3D(J[k], w, h);
+    }
+
+    var segs = [
+      { a: P.lHip, b: P.lKnee, r1: 0.085, r2: 0.062, c: legCol, hi: legHi },
+      { a: P.rHip, b: P.rKnee, r1: 0.085, r2: 0.062, c: legCol, hi: legHi },
+      { a: P.lKnee, b: P.lFoot, r1: 0.058, r2: 0.036, c: skinCol, hi: skinHi },
+      { a: P.rKnee, b: P.rFoot, r1: 0.058, r2: 0.036, c: skinCol, hi: skinHi },
+      { a: P.pelvis, b: P.chest, r1: 0.135, r2: 0.165, c: topCol, hi: topHi },
+      { a: P.lSh, b: P.lElb, r1: 0.055, r2: 0.044, c: skinCol, hi: skinHi },
+      { a: P.rSh, b: P.rElb, r1: 0.055, r2: 0.044, c: skinCol, hi: skinHi },
+      { a: P.lElb, b: P.lHand, r1: 0.042, r2: 0.030, c: skinCol, hi: skinHi },
+      { a: P.rElb, b: P.rHand, r1: 0.042, r2: 0.030, c: skinCol, hi: skinHi }
+    ];
+    segs.sort(function(u, v) { return ((v.a.z + v.b.z) * 0.5) - ((u.a.z + u.b.z) * 0.5); });
+
+    for (var i = 0; i < segs.length; i++) {
+      var sg = segs[i];
+      drawTaperedSegment(ctx, sg.a, sg.b, sg.r1 * sg.a.s, sg.r2 * sg.b.s, sg.c, sg.hi, alpha);
+    }
+
+    /* Sculpted Head + Hair Cap */
+    var headR = Math.max(8, 0.115 * P.head.s);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    var hg = ctx.createRadialGradient(P.head.x - headR * 0.3, P.head.y - headR * 0.3, headR * 0.15, P.head.x, P.head.y, headR);
+    hg.addColorStop(0, skinHi);
+    hg.addColorStop(0.7, skinCol);
+    hg.addColorStop(1, skin.sh);
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.arc(P.head.x, P.head.y, headR, 0, Math.PI * 2);
+    ctx.fill();
+    if (!isGhost) {
+      ctx.fillStyle = "#161B17";
+      ctx.beginPath();
+      ctx.arc(P.head.x, P.head.y - headR * 0.16, headR * 0.96, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    /* Articulated 5-finger hands */
+    drawArticulatedHand(ctx, P.lHand, P.lElb, isGhost ? { base: "#84F2A4", hi: "#B7FF00" } : skin, alpha);
+    drawArticulatedHand(ctx, P.rHand, P.rElb, isGhost ? { base: "#84F2A4", hi: "#B7FF00" } : skin, alpha);
+
+    /* Lime athletic accent strip & sneakers */
+    if (!isGhost) {
+      ctx.strokeStyle = "#B7FF00";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(P.lSh.x, P.lSh.y);
+      ctx.lineTo(P.rSh.x, P.rSh.y);
+      ctx.stroke();
+
+      /* Live Protractor Arc on active joint */
+      var joint = (J.padMode === "hands") ? P.rElb : P.rKnee;
+      var col = mistakeMode ? "#FF5D5D" : "#B7FF00";
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(joint.x, joint.y, 18, 0.2, 2.3);
+      ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(joint.x, joint.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function renderHumanCanvas() {
+    var c = document.getElementById("humanCanvas");
+    if (!c || activeTab !== "form") return;
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+
+    /* 3D Perspective Floor Grid */
+    ctx.strokeStyle = "rgba(183, 255, 0, 0.11)";
+    ctx.lineWidth = 1;
+    for (var g = -1.2; g <= 1.21; g += 0.3) {
+      var a1 = project3D([g, 0, -1.2], w, h);
+      var a2 = project3D([g, 0, 1.2], w, h);
+      ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y); ctx.stroke();
+      var b1 = project3D([-1.2, 0, g], w, h);
+      var b2 = project3D([1.2, 0, g], w, h);
+      ctx.beginPath(); ctx.moveTo(b1.x, b1.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+    }
+
+    var ex = getCurrentExercise();
+    var J = computePose(ex.anim, ikPhase, mistakeMode);
+    document.getElementById("hud-angle").textContent = J.angleTxt;
+
+    /* Floor Hand / Foot Placement Pads + Width Ruler */
+    var padPts = (J.padMode === "hands") ? [J.lHand, J.rHand] : [J.lFoot, J.rFoot];
+    var pL = project3D([padPts[0][0], 0.01, padPts[0][2]], w, h);
+    var pR = project3D([padPts[1][0], 0.01, padPts[1][2]], w, h);
+    ctx.strokeStyle = mistakeMode ? "#FF5D5D" : "#B7FF00";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(pL.x, pL.y, 14, 7, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(pR.x, pR.y, 14, 7, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(pL.x, pL.y); ctx.lineTo(pR.x, pR.y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* Wall Plane for Wall Sit */
+    if (J.padMode === "wall") {
+      var w1 = project3D([-0.7, 0, -0.45], w, h);
+      var w2 = project3D([0.7, 0, -0.45], w, h);
+      var w3 = project3D([0.7, 1.7, -0.45], w, h);
+      var w4 = project3D([-0.7, 1.7, -0.45], w, h);
+      ctx.fillStyle = "rgba(183, 255, 0, 0.06)";
+      ctx.strokeStyle = "rgba(183, 255, 0, 0.25)";
+      ctx.beginPath();
+      ctx.moveTo(w1.x, w1.y); ctx.lineTo(w2.x, w2.y); ctx.lineTo(w3.x, w3.y); ctx.lineTo(w4.x, w4.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    /* Optional Diya Ghost Pacer */
+    if (showGhost) {
+      var JG = computePose(ex.anim, (ikPhase + 0.22) % 1, false);
+      for (var gk in JG) {
+        if (Array.isArray(JG[gk])) JG[gk] = [JG[gk][0] + 0.56, JG[gk][1], JG[gk][2]];
+      }
+      drawAthlete(ctx, JG, w, h, true);
+    }
+
+    drawAthlete(ctx, J, w, h, false);
+  }
+
+  /* Blueprint, Variation Ladder & Exercise Vault */
+  var activeMuscleFilter = "All";
+
+  function renderBlueprint() {
+    var ex = getCurrentExercise();
+    document.getElementById("bp-muscle").textContent = ex.muscle + " · " + ex.place;
+    document.getElementById("bp-name").textContent = ex.name;
+    document.getElementById("bp-hands").textContent = ex.hands;
+    document.getElementById("bp-feet").textContent = ex.feet;
+    document.getElementById("bp-angle").textContent = ex.angle;
+    var note = (state.exNotes && state.exNotes[ex.id]) ? state.exNotes[ex.id] : "Tap Set Log to pin your own cue for this movement.";
+    document.getElementById("bp-note-show").textContent = "Pinned Note: " + note;
+  }
+
+  function renderLadder() {
+    var box = document.getElementById("ladder-pills");
+    var steps = ["Wall", "Desk", "Knee", "Standard", "Diamond"];
+    var html = "";
+    for (var i = 0; i < steps.length; i++) {
+      var st = steps[i];
+      var pr = state.ladderPrs[st] || 5;
+      html += '<button class="pill ' + (i === 3 ? "active" : "") + '" onclick="bumpLadder(\'' + st + '\')">' + st + ' · PR ' + pr + '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function bumpLadder(st) {
+    state.ladderPrs[st] = (state.ladderPrs[st] || 5) + 1;
+    saveState();
+    renderLadder();
+    playTone(440, 0.09, "triangle", 0.12);
+    toastMsg("New " + st + " Variation PR: " + state.ladderPrs[st] + " reps!");
+  }
+
+  function renderMuscleFilters() {
+    var muscles = ["All", "Chest", "Legs", "Back", "Core", "Cardio", "Mobility"];
+    var html = "";
+    for (var i = 0; i < muscles.length; i++) {
+      var m = muscles[i];
+      html += '<button class="pill ' + (activeMuscleFilter === m ? "active" : "") + '" onclick="setMuscleFilter(\'' + m + '\')">' + m + '</button>';
+    }
+    document.getElementById("muscle-filters").innerHTML = html;
+  }
+
+  function setMuscleFilter(m) {
+    activeMuscleFilter = m;
+    renderMuscleFilters();
+    renderExerciseVault();
+  }
+
+  function renderExerciseVault() {
+    var q = (document.getElementById("ex-search").value || "").toLowerCase();
+    var all = getAllExercises();
+    document.getElementById("vault-count").textContent = all.length + " Offline Movements";
+    var filtered = all.filter(function(ex) {
+      var okM = activeMuscleFilter === "All" || ex.muscle === activeMuscleFilter;
+      var okQ = !q || ex.name.toLowerCase().indexOf(q) >= 0 || ex.muscle.toLowerCase().indexOf(q) >= 0 || ex.place.toLowerCase().indexOf(q) >= 0;
+      return okM && okQ;
+    });
+    var html = "";
+    for (var i = 0; i < filtered.length; i++) {
+      var ex = filtered[i];
+      var sel = ex.id === state.selectedEx;
+      html += '<div class="list-item flex-between" style="' + (sel ? "border-color:rgba(183,255,0,0.55);" : "") + '" onclick="selectExercise(\'' + ex.id + '\')">' +
+        '<div><strong style="font-size:12px;">' + ex.name + '</strong><div class="sub">' + ex.muscle + ' · ' + ex.place + '</div></div>' +
+        '<span class="pill ' + (sel ? "lime" : "") + '">' + (sel ? "Active 3D" : "Load 3D") + '</span></div>';
+    }
+    document.getElementById("ex-vault-list").innerHTML = html || '<p class="sub">No matching movements found.</p>';
+  }
+
+  function selectExercise(id) {
+    state.selectedEx = id;
+    saveState();
+    renderBlueprint();
+    renderExerciseVault();
+    populateLogDropdown();
+    playTone(360, 0.07, "sine", 0.09);
+    toastMsg("Loaded " + getCurrentExercise().name + " in 3D Coach");
+  }
+
+  function swapSimilarEx() {
+    var cur = getCurrentExercise();
+    var same = getAllExercises().filter(function(x) { return x.muscle === cur.muscle && x.id !== cur.id; });
+    if (same.length > 0) {
+      var pick = same[Math.floor(Math.random() * same.length)];
+      selectExercise(pick.id);
+    }
+  }
+
+  function saveCustomExercise() {
+    var name = (document.getElementById("cex-name").value || "").trim();
+    if (!name) { toastMsg("Enter a movement name"); return; }
+    var id = "custom_" + Date.now();
+    state.customExercises.push({
+      id: id,
+      name: name,
+      muscle: document.getElementById("cex-muscle").value,
+      place: document.getElementById("cex-place").value,
+      anim: "squat",
+      hands: document.getElementById("cex-cue").value || "Comfortable shoulder-width grip",
+      feet: "Stable hip-width stance",
+      angle: "Controlled tempo, pain-free range"
+    });
+    state.selectedEx = id;
+    saveState();
+    closeModal("modal-custom-ex");
+    document.getElementById("cex-name").value = "";
+    renderAll();
+    toastMsg("Saved custom movement to Offline Vault!");
+  }
+
+  /* ==================== TAB 3: DOMINO 3D, LOOP & PRO TOOLS ==================== */
+  var marbleActive = false;
+  var marblePos = 0;
+  var lastMarbleTile = -1;
+
+  function dropMarble() {
+    marbleActive = true;
+    marblePos = 0;
+    lastMarbleTile = -1;
+    playTone(261.6, 0.12, "sine", 0.14);
+    toastMsg("Marble dropped across " + state.dominoTiles + " squad tiles!");
+  }
+
+  function addDominoTile() {
+    state.dominoTiles += 1;
+    state.altitude += 2;
+    saveState();
+    renderAll();
+    playTone(440, 0.09, "triangle", 0.12);
+  }
+
+  function renderDominoCanvas() {
+    var c = document.getElementById("dominoCanvas");
+    if (!c || activeTab !== "play" || playSub !== "domino") return;
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+
+    var n = Math.min(20, Math.max(6, state.dominoTiles));
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var u = i / (n - 1);
+      var x = 44 + u * (w - 88) + Math.sin(u * Math.PI * 2.2) * 26;
+      var y = 44 + u * (h - 82) + Math.cos(u * Math.PI * 3) * 10;
+      pts.push({ x: x, y: y });
+    }
+
+    /* Neon Track Rail */
+    ctx.strokeStyle = "rgba(183, 255, 0, 0.28)";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    for (var j = 0; j < pts.length; j++) {
+      if (j === 0) ctx.moveTo(pts[j].x, pts[j].y);
+      else ctx.lineTo(pts[j].x, pts[j].y);
+    }
+    ctx.stroke();
+
+    /* 3D Isometric Tiles */
+    for (var k = 0; k < pts.length; k++) {
+      var hit = marbleActive && k <= marblePos;
+      ctx.fillStyle = hit ? "#B7FF00" : "#152216";
+      ctx.strokeStyle = hit ? "#F4F7F2" : "rgba(183, 255, 0, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.rect(pts[k].x - 7, pts[k].y - 12, 14, 18);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    /* Animated Marble */
+    if (marbleActive) {
+      marblePos += 0.16;
+      var idx = Math.floor(marblePos);
+      if (idx !== lastMarbleTile && idx < n) {
+        lastMarbleTile = idx;
+        var penta = [261.6, 293.7, 329.6, 392.0, 440.0, 523.2, 587.3, 659.3];
+        playTone(penta[idx % penta.length], 0.13, "sine", 0.14);
+      }
+      if (marblePos >= n - 1) {
+        marbleActive = false;
+        toastMsg("Marble run finished! Squad momentum +100%");
+      } else {
+        var frac = marblePos - idx;
+        var p1 = pts[idx], p2 = pts[Math.min(n - 1, idx + 1)];
+        var mx = p1.x + (p2.x - p1.x) * frac;
+        var my = p1.y + (p2.y - p1.y) * frac - 12;
+        ctx.fillStyle = "#B7FF00";
+        ctx.shadowColor = "#B7FF00";
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(mx, my, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+  }
+
+  /* LOOP 16-Step (8-beat compact) Body Beatboxer */
+  var seqData = [
+    [1,0,0,0,1,0,0,0],
+    [0,0,1,0,0,0,1,0],
+    [1,0,1,0,0,1,0,1],
+    [0,1,0,0,1,0,1,0]
+  ];
+  var seqLabels = ["Squat", "Jacks", "Stretch", "Walk"];
+  var seqFreqs = [92, 185, 311, 466];
+  var seqPlay = false;
+  var seqStep = 0;
+  var seqBpm = 112;
+  var seqTimer = null;
+
+  function renderSeqGrid() {
+    var box = document.getElementById("seq-grid");
+    var html = "";
+    for (var r = 0; r < 4; r++) {
+      html += '<div class="seq-row"><span class="seq-lbl">' + seqLabels[r] + '</span>';
+      for (var c = 0; c < 8; c++) {
+        var cls = "seq-cell" + (seqData[r][c] ? " on" : "") + (seqPlay && seqStep === c ? " now" : "");
+        html += '<button class="' + cls + '" onclick="toggleSeqCell(' + r + ',' + c + ')"></button>';
+      }
+      html += '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function toggleSeqCell(r, c) {
+    seqData[r][c] = seqData[r][c] ? 0 : 1;
+    if (seqData[r][c]) playTone(seqFreqs[r], 0.12, r === 0 ? "sawtooth" : "triangle", 0.14);
+    renderSeqGrid();
+  }
+
+  function setBpm(v) {
+    seqBpm = parseInt(v, 10) || 112;
+    document.getElementById("bpm-val").textContent = seqBpm;
+    if (seqPlay) { toggleLoopPlay(); toggleLoopPlay(); }
+  }
+
+  function toggleLoopPlay() {
+    seqPlay = !seqPlay;
+    document.getElementById("loop-play-btn").textContent = seqPlay ? "Stop Track" : "Play Squad Track";
+    clearInterval(seqTimer);
+    if (seqPlay) {
+      var ms = Math.round((60000 / seqBpm) / 2);
+      seqTimer = setInterval(function() {
+        for (var r = 0; r < 4; r++) {
+          if (seqData[r][seqStep]) playTone(seqFreqs[r], 0.12, r === 0 ? "sawtooth" : "triangle", 0.13);
+        }
+        renderSeqGrid();
+        seqStep = (seqStep + 1) % 8;
+      }, ms);
+    }
+  }
+
+  function randomizeLoop() {
+    for (var r = 0; r < 4; r++) {
+      for (var c = 0; c < 8; c++) seqData[r][c] = Math.random() > 0.62 ? 1 : 0;
+    }
+    renderSeqGrid();
+    toastMsg("Remixed squad body beat!");
+  }
+
+  function renderLoopCanvas(tick) {
+    var c = document.getElementById("loopCanvas");
+    if (!c || activeTab !== "play" || playSub !== "loop") return;
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    var bars = 16;
+    var bw = (w - 36) / bars;
+    for (var i = 0; i < bars; i++) {
+      var activeCol = seqData[i % 4][i % 8];
+      var amp = seqPlay ? (activeCol ? 0.65 + 0.35 * Math.sin(tick * 0.16 + i) : 0.22) : (0.25 + 0.18 * Math.sin(tick * 0.05 + i));
+      var bh = Math.max(10, amp * (h - 32));
+      ctx.fillStyle = activeCol ? "#B7FF00" : "rgba(183,255,0,0.22)";
+      ctx.fillRect(18 + i * bw + 3, h - bh - 12, bw - 6, bh);
+    }
+  }
+
+  /* 3D Plate Loader & Multi-RM */
+  function drawPlateCanvas() {
+    var c = document.getElementById("plateCanvas");
+    if (!c) return;
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    var bar = parseFloat(document.getElementById("bar-wt").value) || 20;
+    var target = parseFloat(document.getElementById("target-wt").value) || 50;
+    var perSide = Math.max(0, (target - bar) / 2);
+    var avail = [20, 15, 10, 5, 2.5, 1.25];
+    var cols = { 20: "#B7FF00", 15: "#87D600", 10: "#F4F7F2", 5: "#A4AEA5", 2.5: "#556857", 1.25: "#324034" };
+    var rem = perSide;
+    var chosen = [];
+    for (var i = 0; i < avail.length; i++) {
+      while (rem >= avail[i] - 0.01 && chosen.length < 7) {
+        chosen.push(avail[i]);
+        rem -= avail[i];
+      }
+    }
+    /* Barbell Shaft */
+    ctx.fillStyle = "#5F6B61";
+    ctx.fillRect(24, h / 2 - 5, w - 48, 10);
+    ctx.fillStyle = "#9BA89D";
+    ctx.fillRect(92, h / 2 - 9, 12, 18);
+    ctx.fillRect(w - 104, h / 2 - 9, 12, 18);
+    /* Left & Right Plates */
+    for (var p = 0; p < chosen.length; p++) {
+      var pw = chosen[p];
+      var ph = 34 + pw * 2.6;
+      ctx.fillStyle = cols[pw] || "#B7FF00";
+      ctx.fillRect(80 - p * 11, h / 2 - ph / 2, 9, ph);
+      ctx.fillRect(w - 89 + p * 11, h / 2 - ph / 2, 9, ph);
+    }
+    document.getElementById("plate-readout").textContent = chosen.length ? ("Per side (" + perSide.toFixed(1) + " kg): " + chosen.join(" + ")) : "Bar only (" + bar + " kg)";
+  }
+
+  function calcRM() {
+    var w = parseFloat(document.getElementById("rm-w").value) || 30;
+    var r = Math.max(1, parseInt(document.getElementById("rm-r").value, 10) || 8);
+    var one = Math.round(w * (1 + r / 30));
+    var five = Math.round(one / (1 + 5 / 30));
+    var eight = Math.round(one / (1 + 8 / 30));
+    var ten = Math.round(one / (1 + 10 / 30));
+    document.getElementById("rm-out").innerHTML =
+      '<div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">1RM</div><strong style="color:var(--accent);">' + one + 'kg</strong></div>' +
+      '<div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">5RM</div><strong>' + five + 'kg</strong></div>' +
+      '<div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">8RM</div><strong>' + eight + 'kg</strong></div>' +
+      '<div class="rm-box"><div style="font-size:10px;color:var(--text-sec);">10RM</div><strong>' + ten + 'kg</strong></div>';
+  }
+
+  function renderHeatmapAndDeeds() {
+    var hm = document.getElementById("hm-grid");
+    var html = "";
+    for (var i = 0; i < state.heatmap.length; i++) {
+      var v = state.heatmap[i];
+      html += '<div class="hm-cell ' + (v ? "l" + v : "") + '"></div>';
+    }
+    hm.innerHTML = html;
+    var deeds = [
+      { n: "Day-1 Starter", ok: true },
+      { n: "Comeback Hero", ok: state.altitude >= 145 },
+      { n: "Vault Cracker", ok: state.vaultCracked },
+      { n: "Domino Builder", ok: state.dominoTiles >= 15 }
+    ];
+    var dh = "";
+    for (var d = 0; d < deeds.length; d++) {
+      dh += '<span class="deed-badge ' + (deeds[d].ok ? "" : "locked") + '">' + (deeds[d].ok ? "★ " : "○ ") + deeds[d].n + '</span>';
+    }
+    document.getElementById("deeds-row").innerHTML = dh;
+  }
+
+  function drawSparkline() {
+    var c = document.getElementById("sparkCanvas");
+    if (!c) return;
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    var arr = state.bodyStats;
+    var min = 999, max = 0;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].wt < min) min = arr[i].wt;
+      if (arr[i].wt > max) max = arr[i].wt;
+    }
+    var span = Math.max(0.8, max - min);
+    ctx.strokeStyle = "#B7FF00";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (var j = 0; j < arr.length; j++) {
+      var x = 18 + (j / Math.max(1, arr.length - 1)) * (w - 36);
+      var y = h - 18 - ((arr[j].wt - min) / span) * (h - 36);
+      if (j === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (var k = 0; k < arr.length; k++) {
+      var px = 18 + (k / Math.max(1, arr.length - 1)) * (w - 36);
+      var py = h - 18 - ((arr[k].wt - min) / span) * (h - 36);
+      ctx.fillStyle = "#F4F7F2";
+      ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function saveBodyStat() {
+    var wt = parseFloat(document.getElementById("st-wt").value) || 68.4;
+    var waist = parseFloat(document.getElementById("st-waist").value) || 81;
+    var steps = parseInt(document.getElementById("st-steps").value, 10) || 7000;
+    state.bodyStats.push({ d: "W" + (state.bodyStats.length + 1), wt: wt, waist: waist, steps: steps });
+    if (state.bodyStats.length > 10) state.bodyStats.shift();
+    saveState();
+    drawSparkline();
+    toastMsg("Saved local check-in (" + wt + "kg · " + steps + " steps)");
+  }
+
+  function exportCSV() {
+    var rows = ["Exercise,Type,Weight,Reps,RIR,EffortScore"];
+    for (var i = 0; i < state.setsLog.length; i++) {
+      var s = state.setsLog[i];
+      rows.push('"' + s.ex + '",' + s.type + ',' + s.wt + ',' + s.reps + ',' + s.rir + ',' + s.score);
+    }
+    downloadFile("kinetik-training-log.csv", rows.join("\n"), "text/csv");
+  }
+
+  function exportJSON() {
+    downloadFile("kinetik-backup.json", JSON.stringify(state, null, 2), "application/json");
+  }
+
+  function importJSON(ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function() {
+      try {
+        var obj = JSON.parse(r.result);
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), obj);
+        saveState();
+        renderAll();
+        toastMsg("Restored KINETIK backup!");
+      } catch (e) { toastMsg("Invalid JSON backup"); }
+    };
+    r.readAsText(file);
+  }
+
+  function downloadFile(name, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    toastMsg("Downloaded " + name);
+  }
+
+  /* ==================== TAB 4: SQUAD, VAULT 3D & RECEIPT ==================== */
+  function setSquadStage(m) {
+    squadStage = m;
+    document.getElementById("st-vault").classList.toggle("active", m === "vault");
+    document.getElementById("st-medal").classList.toggle("active", m === "medal");
+    document.getElementById("sq-stage-lbl").textContent = m === "vault" ? "CRACK THE VAULT · MYSTERY CAPSULE" : "3D CHAMPION MEDAL SHOWCASE";
+  }
+
+  function chargeVaultSilent(pts) {
+    state.vaultPts = Math.min(100, state.vaultPts + pts);
+    if (state.vaultPts >= 100) state.vaultCracked = true;
+  }
+
+  function chargeVault(pts) {
+    var wasCracked = state.vaultCracked;
+    chargeVaultSilent(pts);
+    state.altitude += 3;
+    saveState();
+    renderAll();
+    playRepChord(6);
+    if (state.vaultCracked && !wasCracked) {
+      toastMsg("VAULT CRACKED! Unlocked Squad Voice Roast!");
+    } else {
+      toastMsg("Added +" + pts + " Effort Units to Squad Vault!");
+    }
+  }
+
+  function renderSquad() {
+    document.getElementById("vault-pct-hud").textContent = state.vaultPts + " / 100 Effort Units";
+    document.getElementById("vault-msg").textContent = state.vaultCracked
+      ? "VAULT UNLOCKED! Diya's drop: 'Zero excuses this week — even 90-second micro-sets count!'"
+      : (100 - state.vaultPts) + " more effort units crack the neon glass seal and unlock Diya's weekly audio roast.";
+
+    var box = document.getElementById("squad-list");
+    var html = "";
+    for (var i = 0; i < state.squad.length; i++) {
+      var m = state.squad[i];
+      html += '<div class="list-item"><div class="flex-between"><div><strong style="font-size:12.5px;">' +
+        (m.live ? '<span class="live-dot" style="margin-right:5px;"></span>' : '') + m.name +
+        '</strong><div class="sub">' + m.status + '</div></div><span class="pill active">' + m.reps + ' pts</span></div>';
+      if (m.hover) {
+        html += '<div class="btn-row" style="margin-top:8px;">' +
+          '<button class="pill lime" style="justify-content:center;padding:7px;" onclick="rescueFriend(' + i + ')">Donate 5 Rescue Reps</button>' +
+          '<button class="pill" style="justify-content:center;padding:7px;" onclick="sendMercy(' + i + ')">Send Mercy Card (-50%)</button></div>';
+      }
+      html += '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function rescueFriend(idx) {
+    state.squad[idx].reps += 5;
+    state.squad[idx].status = "Towed Up by You · Back in Orbit!";
+    state.squad[idx].hover = false;
+    state.altitude += 5;
+    saveState();
+    renderAll();
+    playRepChord(5);
+    toastMsg("Donated 5 Rescue Reps to " + state.squad[idx].name + "!");
+  }
+
+  function sendMercy(idx) {
+    state.squad[idx].status = "Mercy Card Active · 50% Easier Target";
+    saveState();
+    renderSquad();
+    playTone(520, 0.14, "sine", 0.13);
+    toastMsg("Sent Mercy Card (-50% Target) to " + state.squad[idx].name);
+  }
+
+  function bookSlot(label, btn) {
+    document.getElementById("slot-status").textContent = "Booked: " + label + " (Squad notified)";
+    var kids = document.getElementById("slot-pills").querySelectorAll("button");
+    for (var i = 0; i < kids.length; i++) kids[i].classList.remove("active");
+    if (btn) btn.classList.add("active");
+    toastMsg("Booked sync slot: " + label);
+  }
+
+  /* 3D Vault Cube & Spinning Medal Canvas */
+  function renderSquadCanvas(tick) {
+    var c = document.getElementById("squadCanvas");
+    if (!c || activeTab !== "squad") return;
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2 + 4;
+    var ang = tick * 0.022;
+
+    if (squadStage === "vault") {
+      var sz = 52;
+      var verts = [
+        [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+        [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+      ];
+      var edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      var proj = [];
+      for (var i = 0; i < verts.length; i++) {
+        var x = verts[i][0], y = verts[i][1], z = verts[i][2];
+        var rx = x * Math.cos(ang) - z * Math.sin(ang);
+        var rz = x * Math.sin(ang) + z * Math.cos(ang);
+        var ry = y * Math.cos(0.45) - rz * Math.sin(0.45);
+        var fz = y * Math.sin(0.45) + rz * Math.cos(0.45);
+        var sc = 230 / (4.2 + fz);
+        proj.push({ x: cx + rx * sc * 0.9, y: cy + ry * sc * 0.9 });
+      }
+      ctx.strokeStyle = state.vaultCracked ? "#B7FF00" : "rgba(183,255,0,0.65)";
+      ctx.lineWidth = state.vaultCracked ? 2.6 : 1.8;
+      for (var e = 0; e < edges.length; e++) {
+        var a = proj[edges[e][0]], b = proj[edges[e][1]];
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      /* Crack Lines */
+      var cracks = Math.floor(state.vaultPts / 20);
+      ctx.strokeStyle = "#F4F7F2";
+      ctx.lineWidth = 1.4;
+      for (var k = 0; k < cracks; k++) {
+        var ca = (k / 5) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ca) * 28, cy + Math.sin(ca) * 28);
+        ctx.stroke();
+      }
+      ctx.fillStyle = state.vaultCracked ? "#B7FF00" : "#F4F7F2";
+      ctx.font = "800 13px Manrope, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(state.vaultCracked ? "UNLOCKED!" : state.vaultPts + "%", cx, cy + 5);
+    } else {
+      /* 3D Spinning Champion Medal */
+      var rxm = Math.max(8, Math.abs(Math.cos(ang)) * 58);
+      ctx.fillStyle = "#162617";
+      ctx.strokeStyle = "#B7FF00";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rxm, 58, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (rxm > 22) {
+        ctx.fillStyle = "#B7FF00";
+        ctx.font = "800 14px Manrope, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SQUAD MVP", cx, cy - 4);
+        ctx.fillStyle = "#F4F7F2";
+        ctx.font = "700 11px Manrope, sans-serif";
+        ctx.fillText(state.altitude + "m CLIMB", cx, cy + 16);
+      }
+    }
+  }
+
+  /* Fuel Check */
+  function checkMealFuel() {
+    var txt = (document.getElementById("meal-in").value || "").toLowerCase();
+    if (!txt) { toastMsg("Type what you ate, e.g., 2 rotis + dal + curd"); return; }
+    var pro = 52, eng = 76;
+    if (txt.indexOf("egg") >= 0 || txt.indexOf("paneer") >= 0 || txt.indexOf("chicken") >= 0 || txt.indexOf("soya") >= 0 || txt.indexOf("dal") >= 0 || txt.indexOf("rajma") >= 0 || txt.indexOf("chana") >= 0 || txt.indexOf("curd") >= 0 || txt.indexOf("dahi") >= 0) pro += 28;
+    if (txt.indexOf("roti") >= 0 || txt.indexOf("rice") >= 0 || txt.indexOf("oats") >= 0 || txt.indexOf("poha") >= 0 || txt.indexOf("idli") >= 0 || txt.indexOf("paratha") >= 0) eng += 16;
+    state.fuelPro = Math.min(100, pro);
+    state.fuelEng = Math.min(100, eng);
+    document.getElementById("f-pro").textContent = state.fuelPro + "%";
+    document.getElementById("f-eng").textContent = state.fuelEng + "%";
+    document.getElementById("fuel-tip").textContent = state.fuelPro >= 75
+      ? "Balanced home fuel! Pair with water and enjoy your session."
+      : "Solid energy base — toss in a katori of dahi, sprouts, or roasted chana later for protein.";
+    saveState();
+    playTone(480, 0.1, "sine", 0.1);
+  }
+
+  function addWater() {
+    state.water = Math.min(12, state.water + 1);
+    document.getElementById("f-hyd").textContent = state.water + "/8";
+    saveState();
+    toastMsg("Hydration: " + state.water + "/8 glasses");
+  }
+
+  /* Shareable Squad Sweat Receipt PNG */
+  function openReceipt() {
+    openModal("modal-receipt");
+    var c = document.getElementById("receiptCanvas");
+    var ctx = c.getContext("2d");
+    var w = c.width, h = c.height;
+    ctx.fillStyle = "#080C09";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#B7FF00";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
+    ctx.fillStyle = "#B7FF00";
+    ctx.font = "800 26px Manrope, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("KINETIK.", w / 2, 54);
+    ctx.fillStyle = "#A4AEA5";
+    ctx.font = "700 11px Manrope, sans-serif";
+    ctx.fillText("WEEKLY SQUAD SWEAT RECEIPT", w / 2, 74);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(26, 92); ctx.lineTo(w - 26, 92); ctx.stroke();
+    ctx.setLineDash([]);
+
+    var lines = [
+      ["SQUAD ALTITUDE", state.altitude + " METERS"],
+      ["DOMINO TILES", state.dominoTiles + " STACKED"],
+      ["VAULT PROGRESS", state.vaultPts + " / 100"],
+      ["REAL-WORLD LIFT", "1.8 AUTO-RICKSHAWS"],
+      ["GUILT PENALTIES", "ZERO (HOVER MODE)"],
+      ["MVP COMEBACK", "KABIR · RESCUED"]
+    ];
+    ctx.textAlign = "left";
+    for (var i = 0; i < lines.length; i++) {
+      var y = 128 + i * 34;
+      ctx.fillStyle = "#A4AEA5";
+      ctx.font = "700 11px Manrope, sans-serif";
+      ctx.fillText(lines[i][0], 28, y);
+      ctx.fillStyle = "#F4F7F2";
+      ctx.textAlign = "right";
+      ctx.font = "800 12px Manrope, sans-serif";
+      ctx.fillText(lines[i][1], w - 28, y);
+      ctx.textAlign = "left";
+    }
+    ctx.fillStyle = "#B7FF00";
+    ctx.fillRect(28, 336, w - 56, 38);
+    ctx.fillStyle = "#101800";
+    ctx.textAlign = "center";
+    ctx.font = "800 12.5px Manrope, sans-serif";
+    ctx.fillText("EVERY REP MOVES YOU FORWARD", w / 2, 360);
+  }
+
+  function downloadReceipt() {
+    var c = document.getElementById("receiptCanvas");
+    var a = document.createElement("a");
+    a.download = "kinetik-sweat-receipt.png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+    toastMsg("Saved Sweat Receipt PNG!");
+  }
+
+  /* AI Chatbot, Watch HUD, Circuit TV */
+  function initChat() {
+    var box = document.getElementById("chat-box");
+    if (box.children.length === 0) {
+      addChatMsg("Hey! I'm your zero-pressure offline coach. Ask me about coming back after missed days, gym anxiety, or 5-min hostel flows.", "bot");
+    }
+  }
+
+  function addChatMsg(txt, cls) {
+    var box = document.getElementById("chat-box");
+    var d = document.createElement("div");
+    d.className = "chat-msg " + cls;
+    d.textContent = txt;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function quickAsk(q) {
+    document.getElementById("chat-in").value = q;
+    sendChat();
+  }
+
+  function sendChat() {
+    var inp = document.getElementById("chat-in");
+    var q = (inp.value || "").trim();
+    if (!q) return;
+    addChatMsg(q, "user");
+    inp.value = "";
+    var low = q.toLowerCase();
+    var reply = "Start with 15% energy on the Flow slider — a 2-minute desk push-up + squat loop is a genuine win. Every rep moves you forward!";
+    if (low.indexOf("miss") >= 0 || low.indexOf("break") >= 0) {
+      reply = "Missing 3 days is completely normal — your squad kept you in Hover Mode so nothing reset. Do 5 easy reps today to reboot momentum with zero guilt.";
+    } else if (low.indexOf("scary") >= 0 || low.indexOf("anxiety") >= 0 || low.indexOf("gym") >= 0) {
+      reply = "50% of non-members find gyms intimidating! Use the Live Crowd Checker to pick a quiet slot, or grab one pair of dumbbells in a single corner for 8 minutes.";
+    } else if (low.indexOf("hostel") >= 0 || low.indexOf("plan") >= 0) {
+      reply = "5-Min Hostel Flow: 8 Desk Push-Ups → 10 Box Squats → 30s Wall Sit → 30s Shoulder Rolls. Zero equipment, zero floor noise.";
+    } else if (low.indexOf("food") >= 0 || low.indexOf("eat") >= 0) {
+      reply = "Skip strict calorie math. Aim for normal home food plus one simple protein add-on like curd, dal, eggs, paneer, or roasted chana.";
+    }
+    setTimeout(function() { addChatMsg(reply, "bot"); playTone(380, 0.08, "sine", 0.08); }, 220);
+  }
+
+  var watchReps = 0;
+  function watchTapRep() {
+    watchReps++;
+    document.getElementById("w-reps").textContent = watchReps;
+    document.getElementById("w-bpm").textContent = Math.min(152, 102 + watchReps * 2) + " BPM (Est.)";
+    state.altitude += 1;
+    saveState();
+    renderFlowHeader();
+    playRepChord(watchReps);
+  }
+
+  var cirStations = [
+    { n: "Incline Desk Push-Ups", tip: "Hands shoulder-width, elbows tucked 45°." },
+    { n: "Bodyweight Box Squats", tip: "Knees track over middle toes, heels flat." },
+    { n: "90-Deg Wall Sit", tip: "Shins vertical, lower back relaxed into wall." },
+    { n: "Shoulder Roll Reset", tip: "Slow backward circles, deep exhale." }
+  ];
+  var cirIdx = 0;
+  var cirSec = 30;
+  var cirInt = null;
+  var cirRun = false;
+
+  function renderCircuitUI() {
+    document.getElementById("cir-step").textContent = "STATION " + (cirIdx + 1) + " OF 4";
+    document.getElementById("cir-name").textContent = cirStations[cirIdx].n;
+    document.getElementById("cir-tip").textContent = cirStations[cirIdx].tip;
+    document.getElementById("cir-sec").textContent = "00:" + (cirSec < 10 ? "0" : "") + cirSec;
+  }
+
+  function toggleCircuit() {
+    cirRun = !cirRun;
+    document.getElementById("cir-btn").textContent = cirRun ? "Pause Circuit" : "Start Circuit";
+    clearInterval(cirInt);
+    if (cirRun) {
+      cirInt = setInterval(function() {
+        cirSec--;
+        if (cirSec <= 0) nextCircuit();
+        renderCircuitUI();
+      }, 1000);
+    }
+  }
+
+  function nextCircuit() {
+    cirIdx = (cirIdx + 1) % cirStations.length;
+    cirSec = 30;
+    playTone(540, 0.14, "triangle", 0.14);
+    renderCircuitUI();
+  }
+
+  /* Master Render & Animation Loop */
+  function renderAll() {
+    renderFlowHeader();
+    updateEnergy(state.energy);
+    renderCrowd();
+    updateScrollTax(state.scrollMeters);
+    renderChapter();
+    renderRotation();
+    populateLogDropdown();
+    renderSetsLog();
+    renderBlueprint();
+    renderLadder();
+    renderMuscleFilters();
+    renderExerciseVault();
+    document.getElementById("tile-pill").textContent = state.dominoTiles + " Tiles";
+    document.getElementById("dom-hud").textContent = state.dominoTiles + " Squad Tiles Ready";
+    renderSeqGrid();
+    calcRM();
+    renderHeatmapAndDeeds();
+    renderSquad();
+    document.getElementById("f-pro").textContent = state.fuelPro + "%";
+    document.getElementById("f-eng").textContent = state.fuelEng + "%";
+    document.getElementById("f-hyd").textContent = state.water + "/8";
+    renderCircuitUI();
+    initChat();
+  }
+
+  var frameTick = 0;
+  function animate() {
+    frameTick++;
+    if (ikPlay) {
+      ikPhase = (ikPhase + (ikSlow ? 0.004 : 0.009)) % 1;
+      var sl = document.getElementById("phase-slider");
+      var pct = document.getElementById("phase-pct");
+      if (sl && activeTab === "form") {
+        sl.value = Math.round(ikPhase * 100);
+        pct.textContent = Math.round(ikPhase * 100) + "%";
+      }
+    }
+    renderHumanCanvas();
+    renderDominoCanvas();
+    renderLoopCanvas(frameTick);
+    renderSquadCanvas(frameTick);
+    requestAnimationFrame(animate);
+  }
+
+  /* Expose global handlers cleanly */
+  window.switchTab = switchTab;
+  window.setFlowSub = setFlowSub;
+  window.setPlaySub = setPlaySub;
+  window.nfcTapIn = nfcTapIn;
+  window.toggleLivePresence = toggleLivePresence;
+  window.toggleRpgMode = toggleRpgMode;
+  window.setPlace = setPlace;
+  window.updateEnergy = updateEnergy;
+  window.startFlowSession = startFlowSession;
+  window.openHaggler = openHaggler;
+  window.setExcuse = setExcuse;
+  window.haggleEasier = haggleEasier;
+  window.acceptHaggle = acceptHaggle;
+  window.refreshCrowd = refreshCrowd;
+  window.updateScrollTax = updateScrollTax;
+  window.payScrollTax = payScrollTax;
+  window.voteChapter = voteChapter;
+  window.triggerMicro = triggerMicro;
+  window.cycleRot = cycleRot;
+  window.loadExNote = loadExNote;
+  window.saveExNote = saveExNote;
+  window.toggleUnit = toggleUnit;
+  window.toggleUnilateral = toggleUnilateral;
+  window.logSetNow = logSetNow;
+  window.startRest = startRest;
+  window.stopRest = stopRest;
+  window.setRiteMode = setRiteMode;
+  window.toggleRite = toggleRite;
+  window.resetRite = resetRite;
+  window.copyRoutineCode = copyRoutineCode;
+  window.importRoutineCode = importRoutineCode;
+  window.setCamPreset = setCamPreset;
+  window.setMistakeMode = setMistakeMode;
+  window.toggleMuscleMap = toggleMuscleMap;
+  window.toggleGhost = toggleGhost;
+  window.toggleIkPlay = toggleIkPlay;
+  window.toggleSlowMo = toggleSlowMo;
+  window.scrubPhase = scrubPhase;
+  window.cycleSkin = cycleSkin;
+  window.speakCue = speakCue;
+  window.setVolume = setVolume;
+  window.toggleVolLock = toggleVolLock;
+  window.doFormRep = doFormRep;
+  window.bumpLadder = bumpLadder;
+  window.setMuscleFilter = setMuscleFilter;
+  window.renderExerciseVault = renderExerciseVault;
+  window.selectExercise = selectExercise;
+  window.swapSimilarEx = swapSimilarEx;
+  window.saveCustomExercise = saveCustomExercise;
+  window.dropMarble = dropMarble;
+  window.addDominoTile = addDominoTile;
+  window.toggleSeqCell = toggleSeqCell;
+  window.setBpm = setBpm;
+  window.toggleLoopPlay = toggleLoopPlay;
+  window.randomizeLoop = randomizeLoop;
+  window.drawPlateCanvas = drawPlateCanvas;
+  window.calcRM = calcRM;
+  window.saveBodyStat = saveBodyStat;
+  window.exportCSV = exportCSV;
+  window.exportJSON = exportJSON;
+  window.importJSON = importJSON;
+  window.setSquadStage = setSquadStage;
+  window.chargeVault = chargeVault;
+  window.rescueFriend = rescueFriend;
+  window.sendMercy = sendMercy;
+  window.bookSlot = bookSlot;
+  window.checkMealFuel = checkMealFuel;
+  window.addWater = addWater;
+  window.openReceipt = openReceipt;
+  window.downloadReceipt = downloadReceipt;
+  window.quickAsk = quickAsk;
+  window.sendChat = sendChat;
+  window.watchTapRep = watchTapRep;
+  window.toggleCircuit = toggleCircuit;
+  window.nextCircuit = nextCircuit;
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+  window.bgClose = bgClose;
+  window.toastMsg = toastMsg;
+
+  window.addEventListener("keydown", function(e) {
+    if (e.code === "Space" && activeTab === "form" && document.activeElement.tagName !== "INPUT") {
+      e.preventDefault();
+      doFormRep();
+    }
+  });
+
+  function boot() {
+    try {
+      setupHumanDrag();
+      renderAll();
+      drawPlateCanvas();
+      drawSparkline();
+      requestAnimationFrame(animate);
+    } catch (err) {
+      console.error("KINETIK boot error:", err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
